@@ -22,6 +22,7 @@ export const SITE = {
 		sameAs: [
 			"https://github.com/gepetojj",
 			"https://www.linkedin.com/in/nobrejoaox/",
+			"https://www.youtube.com/@gepetojjj",
 			"https://linksolucoesbr.com",
 		],
 	},
