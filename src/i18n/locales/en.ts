@@ -171,30 +171,35 @@ const en: Translations = {
 				highlight: "Launched May 2026",
 			},
 			{
+				href: "https://fercen.ifal.edu.br/?utm_source=gepetojj.com&utm_medium=referral",
 				tag: "Research, since 2022",
 				name: "FERCEN",
 				description:
 					"Undergraduate research that became IFAL's official energy and sustainability platform: OCR on utility bills and 3-month forecasts per campus, validated by MAPE backtesting. Selected for the 10th Best Sustainability Practices Award, Brazil's Ministry of the Environment (2024).",
 				tags: ["TypeScript", "OCR", "Time series"],
+				domain: "fercen.ifal.edu.br",
 				accent: "#d6ff3f",
 				highlight: "An official IFAL platform",
 			},
 			{
-				href: "https://lslabs.gepetojj.com",
+				href: "https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=referral",
 				tag: "Side project",
 				name: "LS Labs",
 				description:
 					"A native macOS simulator for circuits, firmware and radio, on its own Rust engine: SPICE-class analysis validated against ngspice, cycle-accurate AVR emulation and 433 MHz radio modeling.",
 				tags: ["Rust", "macOS", "SPICE", "AVR"],
+				domain: "lslabs.gepetojj.com",
 				accent: "#fb923c",
 				highlight: "Its own simulation engine",
 			},
 			{
+				href: "https://umo.lnksl.com/?utm_source=gepetojj.com&utm_medium=referral",
 				tag: "Side project",
 				name: "umo",
 				description:
-					"A bot that joins online meetings, built as a Link product.",
+					"Records a meeting, or joins it on Google Meet, then transcribes it, highlights what was decided and answers questions about what was said. Built as a Link product.",
 				tags: ["Meetings", "AI agents"],
+				domain: "umo.lnksl.com",
 				accent: "#38bdf8",
 				highlight: "A bot in your meetings",
 			},
