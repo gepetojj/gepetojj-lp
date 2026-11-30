@@ -12,6 +12,7 @@ const [lead, ...pair] = t.work.projects.slice(0, 3);
 ---
 
 <section id="trabalho" class="section showcase">
+	<span id="work" class="anchor-alias" aria-hidden="true"></span>
 	<div class="container">
 		<div class="head-split" data-reveal>
 			<h2>{t.work.title}</h2>
@@ -28,7 +29,7 @@ const [lead, ...pair] = t.work.projects.slice(0, 3);
 		>
 			<figure class="shot-frame" data-slot="work-lead" data-kind="product" data-alt={`${lead.name}, página inicial`}>
 				<Image
-					src={getWorkPreviewImage(lead.domain)}
+					src={getWorkPreviewImage(lead.domain ?? "")}
 					alt={`${lead.name}, ${lead.domain}`}
 					widths={[960, 1440, 2400]}
 					sizes="(max-width: 60rem) 92vw, 1312px"
@@ -61,7 +62,7 @@ const [lead, ...pair] = t.work.projects.slice(0, 3);
 							data-alt={`${project.name}, página inicial`}
 						>
 							<Image
-								src={getWorkPreviewImage(project.domain)}
+								src={getWorkPreviewImage(project.domain ?? "")}
 								alt={`${project.name}, ${project.domain}`}
 								widths={[720, 1080, 1440]}
 								sizes="(max-width: 60rem) 92vw, 760px"

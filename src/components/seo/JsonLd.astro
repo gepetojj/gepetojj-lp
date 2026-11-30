@@ -65,8 +65,7 @@ const graph = {
 			givenName: SITE.author.givenName,
 			familyName: SITE.author.familyName,
 			url: SITE.url,
-			email: SITE.author.email,
-			jobTitle: SITE.author.jobTitle,
+			jobTitle: t.meta.jobTitle,
 			description: t.meta.shortDescription,
 			image: absoluteUrl(SITE.ogImage),
 			worksFor: {
@@ -74,12 +73,16 @@ const graph = {
 				name: SITE.author.worksFor.name,
 				url: SITE.author.worksFor.url,
 			},
+			alumniOf: {
+				"@type": "CollegeOrUniversity",
+				name: "Instituto Federal de Alagoas",
+			},
 			address: {
 				"@type": "PostalAddress",
 				addressRegion: SITE.author.location.region,
 				addressCountry: SITE.author.location.country,
 			},
-			knowsAbout: t.meta.keywords.slice(3, 10),
+			knowsAbout: t.meta.keywords.slice(2),
 			sameAs: SITE.author.sameAs,
 		},
 	],

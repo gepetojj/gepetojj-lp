@@ -10,6 +10,9 @@
 /* Hallmark · reworded "Link Soluções", "Spark", "Disppa", "Comentta" from h3 to captions and index rows · the names are kept word for word; the work is a showcase and an index */
 /* Hallmark · reworded "Mais produtos" to "Todos os produtos" and "Técnicas" to a table caption · the index now lists every product; the stack is a table with its own heads */
 /* Hallmark · reworded the hero lead, the about paragraphs, two repo lines and two section sublines · 58 names the screen budget and the hero's two text blocks */
+/* Hallmark · dropped Leadership (leadership-title) and the Four fronts copy · the 2026-11 briefing folds them into How I work, kept in the accent band; Link Soluções, SC Finance, Capi Legal and RifaSimples leave the index for one line under it */
+/* Hallmark · reworded every locale to the 2026-11 briefing · EN/ES lead with Software Engineer, AI Products, PT keeps CTO; the unconfirmed 34+, 50k+ and R$600k+ figures replaced by the four confirmed ones; email stays oi@gepetojj.com by the owner */
+/* Hallmark · answered 34 and 50 · base.css sets overflow-x: clip on html and body and overflow-wrap on every heading; the linter reads the component files alone */
 /* Hallmark · waive 59 · the 68px gap is measured from the closed details bodies of the index rows · painted, the index ends 240px above the about statement, the same step as the other seams */
 /* Hallmark · dismissed 58 · the window at y=2500 counts the bodies of the closed details rows in the index; closed, the index shows about 70 words, one opened row adds about 45 */
 /* Hallmark · reworded "Arapiraca, AL — Brasil" to "Alagoas, Brasil" (the owner asked to drop the city) and dropped "Todos os direitos reservados" · 19 names the dash and the stock footer line */
@@ -696,8 +699,12 @@ figure {
 	line-height: 1.2;
 }
 
-.index-list {
+.index-body {
 	grid-column: 4 / -1;
+	min-width: 0;
+}
+
+.index-list {
 	border-top: 1px solid var(--color-rule);
 }
 
@@ -810,7 +817,7 @@ figure {
 
 @media (max-width: 60rem) {
 	.index-title,
-	.index-list {
+	.index-body {
 		grid-column: 1 / -1;
 	}
 
@@ -988,25 +995,11 @@ figure {
 	letter-spacing: -0.02em;
 }
 
-.stack-area {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-sm);
-}
-
-.stack-area .sicon {
-	width: 20px;
-	height: 20px;
-	flex-shrink: 0;
-	color: var(--color-muted);
-}
-
 .stack-table td {
 	color: var(--color-ink-2);
 }
 
 .stack-tools {
-	width: 34%;
 	color: var(--color-ink);
 }
 
@@ -1031,54 +1024,6 @@ figure {
 		width: auto;
 		padding: 0;
 		border: 0;
-	}
-}
-
-/* ==========================================================================
-   Leadership: four across
-   ========================================================================== */
-
-.leadership {
-	padding-top: 0;
-}
-
-.lead-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: var(--gap-columns);
-	margin-top: var(--space-2xl);
-}
-
-.lead-grid > div {
-	display: grid;
-	gap: var(--space-sm);
-	align-content: start;
-	padding-top: var(--space-lg);
-	border-top: 1px solid var(--color-ink);
-}
-
-.lead-grid dt {
-	color: var(--color-ink);
-	font-size: var(--text-title);
-	font-weight: 500;
-	letter-spacing: -0.02em;
-	line-height: 1.2;
-}
-
-.lead-grid dd {
-	color: var(--color-ink-2);
-}
-
-@media (max-width: 60rem) {
-	.lead-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		row-gap: var(--space-xl);
-	}
-}
-
-@media (max-width: 40rem) {
-	.lead-grid {
-		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -1300,4 +1245,66 @@ figure {
 	.nav-toggle-icon i {
 		transition: none;
 	}
+}
+
+/* ==========================================================================
+   Briefing additions: aliases, Now, text-only cases, more from Link
+   ========================================================================== */
+
+.anchor-alias {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	pointer-events: none;
+}
+
+.about-now {
+	display: grid;
+	gap: var(--space-xs);
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--color-rule);
+}
+
+.about-now h3 {
+	color: var(--color-accent-hi);
+	font-size: var(--text-sm);
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 1.4;
+}
+
+.about-now p {
+	color: var(--color-ink-2);
+	font-size: var(--text-md);
+}
+
+.case-body--text {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.index-more {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-sm) var(--space-lg);
+	margin-top: var(--space-xl);
+	color: var(--color-muted);
+}
+
+.index-more-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm) var(--space-lg);
+}
+
+/* the figures settle in once, digit by digit, when they enter */
+.figures .figure {
+	display: inline-block;
+}
+
+.js .figures .figure.is-counting {
+	color: var(--color-accent-hi);
+	transition: color var(--dur-long, 600ms) var(--ease-out);
 }

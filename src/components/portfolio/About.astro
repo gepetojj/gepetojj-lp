@@ -6,25 +6,26 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const figures = t.about.proofLine.split(" · ").map((line) => {
-	const [figure, ...rest] = line.split(" ");
-	return { figure, label: rest.join(" ") };
-});
 ---
 
 <section id="sobre" class="section about">
+	<span id="about" class="anchor-alias" aria-hidden="true"></span>
 	<div class="container">
 		<h2 class="statement" data-reveal>{t.about.title}</h2>
 
 		<div class="about-grid">
 			<div class="about-prose" data-reveal>
 				{t.about.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
+				<div class="about-now">
+					<h3>{t.about.nowTitle}</h3>
+					<p>{t.about.now}</p>
+				</div>
 			</div>
 			<dl class="figures" data-reveal>
 				{
-					figures.map((item) => (
+					t.about.figures.map((item) => (
 						<div>
-							<dt class="figure">{item.figure}</dt>
+							<dt class="figure" data-count={item.value}>{item.value}</dt>
 							<dd>{item.label}</dd>
 						</div>
 					))

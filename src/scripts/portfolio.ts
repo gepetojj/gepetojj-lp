@@ -95,6 +95,58 @@ if ("IntersectionObserver" in window) {
 	for (const el of revealEls) el.classList.add("is-in");
 }
 
+/* ---------- figures count up once (the final text is in the HTML) ---------- */
+
+const counters = document.querySelectorAll<HTMLElement>("[data-count]");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function countUp(el: HTMLElement) {
+	const final = el.dataset.count ?? "";
+	const match = final.match(/^(\D*)([\d.,]+)(.*)$/);
+	if (!match) return;
+	const [, prefix, digits, suffix] = match;
+	const sep = digits.match(/[.,]/)?.[0];
+	const target = Number(digits.replace(/[.,]/g, ""));
+	const decimals =
+		sep && digits.split(sep)[1]?.length !== 3
+			? digits.split(sep)[1].length
+			: 0;
+	const value = decimals ? target / 10 ** decimals : target;
+	const format = (n: number) => {
+		if (decimals) return n.toFixed(decimals).replace(".", sep ?? ".");
+		const whole = Math.round(n).toString();
+		return sep ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : whole;
+	};
+	const start = performance.now();
+	const duration = 1100;
+	el.classList.add("is-counting");
+	const tick = (now: number) => {
+		const p = Math.min((now - start) / duration, 1);
+		const eased = 1 - (1 - p) ** 3;
+		el.textContent = `${prefix}${format(value * eased)}${suffix}`;
+		if (p < 1) requestAnimationFrame(tick);
+		else {
+			el.textContent = final;
+			el.classList.remove("is-counting");
+		}
+	};
+	requestAnimationFrame(tick);
+}
+
+if (counters.length && !calm && "IntersectionObserver" in window) {
+	const cio = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				countUp(entry.target as HTMLElement);
+				cio.unobserve(entry.target);
+			}
+		},
+		{ threshold: 0.6 },
+	);
+	for (const el of counters) cio.observe(el);
+}
+
 /* ---------- scroll spy ---------- */
 
 const spyLinks = document.querySelectorAll<HTMLAnchorElement>("a[data-link]");

@@ -2,33 +2,33 @@ import type { Translations } from "../types";
 
 const es: Translations = {
 	meta: {
-		title: "João Nobre, CTO y Liderazgo Tecnológico | gepetojj",
+		title: "João Nobre · Ingeniero de software, productos de IA",
 		description:
-			"João Nobre (gepetojj) es CTO de Link Soluções. Liderazgo técnico, estrategia de producto, automatización, plataformas e IA, del diagnóstico a la operación en producción. Con base en Alagoas, Brasil.",
+			"Ingeniero de software que construye productos de IA en producción: agentes de ventas con LLM para WhatsApp, Instagram y voz, RAG, MCP y TypeScript.",
 		shortDescription:
-			"CTO y liderazgo técnico. Estrategia de producto, automatización, plataformas e IA con foco en resultados de negocio.",
+			"Ingeniero de software que construye productos de IA que funcionan en producción.",
+		jobTitle: "Ingeniero de software, productos de IA",
 		keywords: [
 			"João Nobre",
 			"gepetojj",
-			"CTO",
-			"liderazgo técnico",
-			"estrategia de producto",
-			"software a medida",
-			"inteligencia artificial",
-			"automatización de procesos",
-			"Link Soluções",
-			"Brasil",
-			"desarrollo de software",
-			"plataformas SaaS",
+			"ingeniero de software",
+			"agentes de IA",
+			"IA conversacional",
+			"LLMs",
+			"RAG",
+			"Model Context Protocol",
+			"TypeScript",
+			"Node.js",
+			"PostgreSQL",
 		],
 		ogImageAlt:
-			"João Nobre (gepetojj), CTO y liderazgo tecnológico, estrategia de producto e IA",
+			"João Nobre (gepetojj), ingeniero de software, productos de IA",
 	},
 	nav: {
 		about: "Sobre mí",
-		stack: "Skills",
-		work: "Trayectoria",
-		openSource: "Open Source",
+		stack: "Stack",
+		work: "Proyectos",
+		openSource: "Open source",
 		contact: "Contacto",
 		cta: "Hablemos",
 		localeSwitcher: "Idioma",
@@ -36,278 +36,248 @@ const es: Translations = {
 	hero: {
 		name: "João Nobre",
 		alias: "conocido como",
-		lead: "CTO de Link Soluções. Tecnología alineada con resultados de negocio.",
-		ctaWork: "Ver trayectoria",
-		portraitAlt: "João Nobre, CTO, retrato de estudio mirando al horizonte",
+		lead: "Ingeniero de software, productos de IA. Construyo productos de IA que funcionan en producción.",
+		ctaWork: "Ver proyectos",
+		portraitAlt: "Retrato de João Nobre",
 	},
 	about: {
-		title: "Tecnología al servicio del resultado, no al revés.",
+		title: "La IA real es más arquitectura que prompt.",
 		paragraphs: [
-			"Soy <strong>CTO de Link Soluções</strong>. Lidero la estrategia técnica y la entrega de software a medida e IA, del diagnóstico a la operación en producción.",
-			"Trabajo donde la tecnología genera valor real: producto, automatización, integraciones críticas y confiabilidad a escala, desde <strong>Alagoas, Brasil</strong>.",
-			"Antes de la arquitectura, mapeo la jornada del usuario y el impacto en el negocio. <strong>La visión de producto y la ejecución técnica van juntas.</strong>",
+			"Empecé a programar a los 12. En 2024, cuando los agentes aún nacían de los chatbots de flujo, empecé a construir <strong>agentes de ventas para WhatsApp, Instagram y llamadas</strong>, y aprendí a sacar el máximo de modelos pequeños con contexto, herramientas y guardrails.",
+			"Ese trabajo se convirtió en Spark. Entré en <strong>Link Soluções</strong> como ingeniero full stack, construí su primera versión y hoy soy socio y lidero la ingeniería. Me importa lo que pasa después del deploy: observabilidad, tracing, seguridad y costo.",
 		],
-		proofLine:
-			"34+ empresas en 4 continentes · R$600k+ movilizados en plataformas · 50k+ usuarios simultáneos en picos",
+		figures: [
+			{
+				value: "1.500+",
+				label: "leads al día atendidos por el agente de Spark",
+			},
+			{ value: "~2 años", label: "con agentes de IA en producción" },
+			{
+				value: "500+",
+				label: "usuarios simultáneos en el lanzamiento de Comentta",
+			},
+			{
+				value: "8 años",
+				label: "programando, 5 de ellos profesionalmente",
+			},
+		],
+		nowTitle: "Ahora",
+		now: "Profundizando en fine-tuning de modelos de lenguaje, con un artículo científico en mente. A largo plazo: investigación en IA y robótica, donde se encuentran la electrónica, FERCEN y LS Labs.",
 	},
 	pillars: {
-		title: "Cuatro frentes, un mismo objetivo.",
-		subtitle:
-			"Donde el liderazgo técnico marca más diferencia para el negocio.",
+		title: "Cómo trabajo.",
+		subtitle: "Cuatro hábitos detrás de cada producto de esta página.",
 		items: [
 			{
-				title: "Estrategia de producto y ejecución",
+				title: "De punta a punta",
 				description:
-					"Priorización, arquitectura, entrega y operación, conectando la decisión técnica con el resultado de negocio.",
+					"Del modelo de datos y las queries al agente, el deploy y las pruebas.",
 			},
 			{
-				title: "Automatización de procesos",
+				title: "Producción primero",
 				description:
-					"Eficiencia operativa mediante automatización inteligente, reduciendo el esfuerzo manual y el retrabajo.",
+					"Guardrails, tracing y observabilidad en cada agente. Costo y latencia también son producto.",
 			},
 			{
-				title: "Plataformas e integraciones críticas",
+				title: "IA como arquitectura",
 				description:
-					"Pagos, APIs y datos conectando los sistemas que realmente sostienen la operación.",
+					"Contexto, herramientas (function calling, MCP) y recuperación en lugar de prompts gigantes.",
 			},
 			{
-				title: "Confiabilidad y escala",
+				title: "Liderar construyendo",
 				description:
-					"Observabilidad, rendimiento y control de costos para sistemas que necesitan soportar el crecimiento.",
+					"Defino la dirección técnica en Link y lidero un equipo de estudiantes en Starti, sin dejar de escribir código.",
 			},
 		],
 	},
 	stack: {
-		title: "De la interfaz al hardware.",
-		subtitle:
-			"Del diagnóstico a la entrega: en el código, la operación y el liderazgo de equipos.",
-		technicalLabel: "Técnicas",
-		categories: [
+		title: "Stack",
+		subtitle: "IA primero, el resto a su servicio.",
+		rows: [
 			{
-				title: "Frontend",
-				description: "Interfaces que traducen producto en experiencia.",
-				tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-				icon: "frontend",
+				area: "IA",
+				tools: "Agentes con LLM, RAG, function calling, MCP, guardrails, tracing de agentes, IA de voz, Ollama",
 			},
 			{
-				title: "Mobile",
-				description:
-					"Apps nativas y multiplataforma con experiencia consistente.",
-				tags: ["React Native", "Expo", "TypeScript", "Java"],
-				icon: "mobile",
+				area: "Lenguajes",
+				tools: "TypeScript, JavaScript, Python, Go, Java, SQL",
 			},
 			{
-				title: "Desktop",
-				description:
-					"Aplicaciones de escritorio para operaciones y productividad.",
-				tags: ["Electron", "Tauri", "TypeScript", "Java"],
-				icon: "desktop",
+				area: "Backend",
+				tools: "Node.js, NestJS, APIs REST, webhooks, microservicios, Spring Boot",
 			},
 			{
-				title: "Backend",
-				description: "APIs e integraciones que sostienen el producto.",
-				tags: ["Node.js", "TypeScript", "Java", "Python", "Go"],
-				icon: "backend",
+				area: "Front y mobile",
+				tools: "React, Next.js, Tailwind CSS, React Native, Expo",
 			},
 			{
-				title: "Cloud y DevOps",
-				description: "Infraestructura tratada como producto.",
-				tags: ["AWS", "GCP", "Azure", "CI/CD", "Automatización"],
-				icon: "cloud",
+				area: "Datos e infra",
+				tools: "PostgreSQL, Docker, AWS, GCP, Cloudflare, Linux, CI/CD, OpenTelemetry",
 			},
-			{
-				title: "Embebidos e IoT",
-				description: "Prototipado y validación de hardware.",
-				tags: ["ESP-32", "C++", "Python", "C"],
-				icon: "iot",
-			},
-		],
-		leadershipLabel: "Liderazgo y gestión",
-		leadership: [
-			{
-				title: "Liderazgo tecnológico",
-				description:
-					"Estrategia técnica, arquitectura y priorización, alineando equipo, stack y roadmap con el negocio.",
-			},
-			{
-				title: "Comunicación",
-				description:
-					"Traducción clara entre negocio, producto e ingeniería para stakeholders y equipos.",
-			},
-			{
-				title: "Gobernanza",
-				description:
-					"Procesos, estándares y rituales que mantienen entregas predecibles sin burocracia innecesaria.",
-			},
-			{
-				title: "Control de calidad",
-				description:
-					"Revisión, pruebas, observabilidad y criterios de aceptación que protegen lo que llega a producción.",
-			},
+			{ area: "También", tools: "Electron, Tauri, ESP32, C, C++" },
 		],
 	},
 	work: {
-		title: "Productos que construyo y en los que participo.",
+		title: "Proyectos destacados",
 		subtitle:
-			"Proyectos donde aplico tecnología, liderazgo y producto en el día a día, de consultoría y SaaS B2B a plataformas verticales.",
+			"Productos de IA que creé, construí o lidero, del primer commit a producción.",
 		visitLive: "Visitar sitio",
 		projects: [
 			{
-				href: "https://linksolucoesbr.com/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Liderazgo técnico",
-				name: "Link Soluções",
-				description:
-					"Como CTO, lidero la estrategia técnica y la entrega de software a medida y soluciones con inteligencia artificial, atendiendo empresas en cuatro continentes con desarrollo ágil y foco en resultados reales.",
-				tags: ["CTO", "Software a medida", "IA", "Equipos de producto"],
-				domain: "linksolucoesbr.com",
-				accent: "#ff6a2b",
-				highlight: "34+ empresas · 4 continentes",
-			},
-			{
 				href: "https://crmspark.com.br/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Producto",
+				tag: "Lo creé y lo lidero",
 				name: "Spark",
 				description:
-					"CRM con agente de inteligencia artificial para WhatsApp e Instagram, creado para centralizar conversaciones, calificar leads y automatizar la atención, con onboarding rápido para equipos comerciales.",
-				tags: ["CRM", "IA aplicada", "Automatización", "Producto B2B"],
+					"CRM con agente de IA de ventas para WhatsApp e Instagram. Construí la primera versión para el primer cliente, Don Diego: integraciones y un agente de ventas con RAG sobre un catálogo grande. Después vinieron guardrails y tracing en cada agente, agentes de voz, un servidor MCP y el SDK oficial en TypeScript.",
+				tags: [
+					"TypeScript",
+					"NestJS",
+					"PostgreSQL",
+					"LLMs",
+					"RAG",
+					"MCP",
+				],
 				domain: "crmspark.com.br",
 				accent: "#8b6cf7",
-				highlight: "Agente IA · WhatsApp e Instagram",
-			},
-			{
-				href: "https://disppa.com/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Producto",
-				name: "Disppa",
-				description:
-					"La API oficial de WhatsApp sin dolores de cabeza: webhooks, plantillas y sandbox configurados en minutos, con documentación pensada para desarrolladores y agentes de IA, logs con búsqueda y entrega confiable.",
-				tags: ["WhatsApp API", "DX", "Webhooks", "MCP"],
-				domain: "disppa.com",
-				accent: "#6d5efc",
-				highlight: "De cero al primer mensaje en minutos",
+				highlight: "1.500+ leads al día",
 			},
 			{
 				href: "https://comentta.com.br/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Producto",
+				tag: "Lo construí y lancé",
 				name: "Comentta",
 				description:
-					"Plataforma de automatización para Instagram que usa IA para responder comentarios, DMs, stories y lives con el tono de la marca, sin diagramas ni código, convirtiendo interacciones en conversaciones y ventas.",
-				tags: [
-					"Instagram",
-					"IA aplicada",
-					"Automatización",
-					"Social commerce",
-				],
+					"Un agente de IA que lleva el Instagram de la marca: responde comentarios, DMs, stories y lives con su voz, sin diagramas ni código, y pide aprobación antes de acciones sensibles.",
+				tags: ["Agentes de IA", "Instagram", "Observabilidad"],
 				domain: "comentta.com.br",
 				accent: "#3b82f6",
-				highlight: "Comentarios, DMs y lives respondidos por IA",
+				highlight: "500+ usuarios simultáneos al lanzar",
 			},
 			{
-				href: "https://scfinance.linksolucoesbr.com/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Plataforma",
-				name: "SC Finance",
+				href: "https://disppa.com/?utm_source=gepetojj.com&utm_medium=referral",
+				tag: "Lo concebí y construí",
+				name: "Disppa",
 				description:
-					"Plataforma ejecutiva de inteligencia financiera con visión unificada de pipeline, brokers, territorios y leads premium. Construida para operaciones que exigen claridad y refinamiento en cada decisión.",
-				tags: [
-					"FinTech",
-					"B2B",
-					"Dashboards",
-					"Inteligencia comercial",
-				],
-				domain: "scfinance.linksolucoesbr.com",
-				accent: "#34d399",
-				highlight: "Pipeline y territorios unificados",
+					"La API oficial de WhatsApp para desarrolladores: webhooks, plantillas y sandbox en minutos, logs con búsqueda y documentación escrita para devs y para agentes de IA (MCP).",
+				tags: ["WhatsApp API", "Webhooks", "MCP"],
+				domain: "disppa.com",
+				accent: "#6d5efc",
+				highlight: "Lanzado en julio de 2026",
 			},
 			{
 				href: "https://triglit.com/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Plataforma",
+				tag: "Lo concebí y construí",
 				name: "Triglit",
 				description:
-					"Plataforma white-label de automatización embebida para SaaS, con integración vía SDK, editor visual, multi-tenancy y observabilidad para lanzar automatización como diferencial en semanas.",
-				tags: ["Automatización", "White-label", "SaaS B2B", "SDK"],
+					"Automatización embebida white-label para SaaS: SDK generado desde la spec OpenAPI, editor visual, multi-tenancy y observabilidad.",
+				tags: [
+					"Automatización",
+					"SDK",
+					"OpenAPI",
+					"Stainless",
+					"Mintlify",
+				],
 				domain: "triglit.com",
 				accent: "#38bdf8",
-				highlight: "Automatización embebida · SDK",
+				highlight: "Lanzado en mayo de 2026",
 			},
 			{
-				href: "https://capi.legal/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Producto",
-				name: "Capi Legal",
+				tag: "Investigación, desde 2022",
+				name: "FERCEN",
 				description:
-					"Solución que combina inteligencia artificial y expertise jurídica para apoyar negocios en Brasil con orientación legal accesible e integrada al flujo de trabajo.",
-				tags: ["LegalTech", "IA", "B2B", "Producto digital"],
-				domain: "capi.legal",
+					"Investigación de grado que se convirtió en la plataforma oficial de energía y sostenibilidad del IFAL: OCR de facturas y pronósticos de 3 meses por campus, validados con backtesting de MAPE. Seleccionado para el 10.º Premio Buenas Prácticas de Sostenibilidad del Ministerio de Medio Ambiente de Brasil (2024).",
+				tags: ["TypeScript", "OCR", "Series temporales"],
+				accent: "#d6ff3f",
+				highlight: "Plataforma oficial del IFAL",
+			},
+			{
+				href: "https://lslabs.gepetojj.com",
+				tag: "Proyecto personal",
+				name: "LS Labs",
+				description:
+					"Simulador nativo de macOS para circuitos, firmware y radio, con motor propio en Rust: análisis tipo SPICE validado contra ngspice, emulación AVR con precisión de ciclo y modelado de radio 433 MHz.",
+				tags: ["Rust", "macOS", "SPICE", "AVR"],
 				accent: "#fb923c",
-				highlight: "Jurídico integrado al flujo de trabajo",
+				highlight: "Motor de simulación propio",
 			},
 			{
-				href: "https://rifasimples.com.br/?utm_source=gepetojj.com&utm_medium=referral",
-				tag: "Producto",
-				name: "RifaSimples",
+				tag: "Proyecto personal",
+				name: "umo",
 				description:
-					"Plataforma para crear, publicar y gestionar rifas digitales con pagos directos, ranking de contribuidores, cupos premiados y personalización con dominio propio.",
-				tags: ["Plataforma", "Pagos", "Growth", "Producto digital"],
-				domain: "rifasimples.com.br",
-				accent: "#f472b6",
-				highlight: "Rifas digitales · pago directo",
+					"Un bot que entra en reuniones online, producto de Link.",
+				tags: ["Reuniones", "Agentes de IA"],
+				accent: "#38bdf8",
+				highlight: "Un bot en tus reuniones",
+			},
+		],
+		moreTitle: "Más productos de Link",
+		more: [
+			{
+				name: "SC Finance",
+				href: "https://scfinance.linksolucoesbr.com/?utm_source=gepetojj.com&utm_medium=referral",
+			},
+			{
+				name: "Capi Legal",
+				href: "https://capi.legal/?utm_source=gepetojj.com&utm_medium=referral",
+			},
+			{
+				name: "RifaSimples",
+				href: "https://rifasimples.com.br/?utm_source=gepetojj.com&utm_medium=referral",
 			},
 		],
 	},
 	openSource: {
-		title: "Código que valida ideas.",
-		subtitle:
-			"Experimentos públicos que prueban conceptos en la práctica, de automatización de infraestructura a hardware y bibliotecas reutilizables.",
+		title: "Open source",
+		subtitle: "Código que acompaña a los productos.",
 		repos: [
 			{
-				href: "https://github.com/gepetojj/carrinho-wireless",
-				name: "carrinho-wireless",
+				href: "https://www.npmjs.com/package/sparkcrm",
+				name: "sparkcrm",
 				description:
-					"IoT y gamificación para controlar a distancia un carrito con hardware propio.",
-				lang: "C++",
-				langColor: "#f34b7d",
-			},
-			{
-				href: "https://github.com/gepetojj/lite-deploy-helper",
-				name: "lite-deploy-helper",
-				description:
-					"Cada actualización del código sale en minutos, sin deploy manual.",
-				lang: "Go",
-				langColor: "#00add8",
+					"SDK oficial en TypeScript de la API de Spark CRM.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
+				npm: true,
 			},
 			{
 				href: "https://www.npmjs.com/package/@cosmixclub/crypto",
 				name: "@cosmixclub/crypto",
 				description:
-					"Criptografía determinística de strings y objetos con AES-256-GCM, Argon2 y hash.",
+					"Cifrado de strings y objetos con AES-256-GCM, derivación de claves con Argon2 y hashing.",
 				lang: "TypeScript",
 				langColor: "#3178c6",
 				npm: true,
 			},
 			{
-				href: "https://www.npmjs.com/package/sparkcrm",
-				name: "sparkcrm",
+				href: "https://github.com/gepetojj/lite-deploy-helper",
+				name: "lite-deploy-helper",
 				description:
-					"SDK TypeScript oficial de la API de Spark CRM para integraciones.",
-				lang: "TypeScript",
-				langColor: "#3178c6",
-				npm: true,
+					"Cada actualización de código sale a producción en minutos, sin deploys manuales.",
+				lang: "Go",
+				langColor: "#00add8",
+			},
+			{
+				href: "https://github.com/gepetojj/carrinho-wireless",
+				name: "carrinho-wireless",
+				description:
+					"IoT y gamificación para manejar a distancia un auto con hardware propio.",
+				lang: "C++",
+				langColor: "#f34b7d",
 			},
 		],
-		githubCta: "Ver perfil completo en GitHub",
+		githubCta: "Perfil de GitHub",
 	},
 	contact: {
-		title: "¿Tienes un desafío técnico o de producto?",
-		titleEmphasis: "Hablemos.",
+		title: "Hablemos.",
 		subtitle:
-			"Abierto a conversaciones sobre tecnología, liderazgo técnico y alianzas.",
+			"¿Construyes un producto de IA o haces crecer un equipo de ingeniería? Me gustaría saberlo.",
 	},
 	ui: {
 		skip: "Saltar al contenido",
 		copy: "Copiar correo",
 		copied: "Correo copiado",
 		location: "Alagoas, Brasil",
-		indexTitle: "Todos los productos",
+		indexTitle: "Todos los proyectos",
 		colArea: "Área",
-		colWhat: "Para qué",
 		colTools: "Herramientas",
 	},
 	footer: {

@@ -1,5 +1,4 @@
 ---
-import SkillIcon from "../icons/SkillIcon.astro";
 import type { Translations } from "../../i18n";
 
 interface Props {
@@ -10,6 +9,7 @@ const { t } = Astro.props;
 ---
 
 <section id="skills" class="section stack">
+	<span id="stack" class="anchor-alias" aria-hidden="true"></span>
 	<div class="container">
 		<div class="head-split" data-reveal>
 			<h2>{t.stack.title}</h2>
@@ -17,26 +17,19 @@ const { t } = Astro.props;
 		</div>
 
 		<table class="stack-table" data-reveal>
-			<caption class="visually-hidden">{t.stack.technicalLabel}</caption>
+			<caption class="visually-hidden">{t.stack.title}</caption>
 			<thead>
 				<tr>
 					<th scope="col">{t.ui.colArea}</th>
-					<th scope="col">{t.ui.colWhat}</th>
 					<th scope="col">{t.ui.colTools}</th>
 				</tr>
 			</thead>
 			<tbody>
 				{
-					t.stack.categories.map((category) => (
+					t.stack.rows.map((row) => (
 						<tr>
-							<th scope="row">
-								<span class="stack-area">
-									<SkillIcon icon={category.icon} />
-									{category.title}
-								</span>
-							</th>
-							<td data-label={t.ui.colWhat}>{category.description}</td>
-							<td data-label={t.ui.colTools} class="stack-tools">{category.tags.join(", ")}</td>
+							<th scope="row">{row.area}</th>
+							<td data-label={t.ui.colTools} class="stack-tools">{row.tools}</td>
 						</tr>
 					))
 				}

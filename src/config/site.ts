@@ -9,9 +9,8 @@ export const SITE = {
 		givenName: "João",
 		familyName: "Nobre",
 		email: "oi@gepetojj.com",
-		jobTitle: "Chief Technology Officer",
 		worksFor: {
-			name: "Link Soluções",
+			name: "Link Soluções em Tecnologia",
 			url: "https://linksolucoesbr.com",
 		},
 		location: {

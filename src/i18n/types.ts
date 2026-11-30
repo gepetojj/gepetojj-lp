@@ -1,12 +1,24 @@
 export interface WorkProject {
-	href: string;
+	/** Omitted while the product has no confirmed public link. */
+	href?: string;
 	tag: string;
 	name: string;
 	description: string;
 	tags: readonly string[];
-	domain: string;
+	/** Key into work-preview-images; omitted renders a text-only case. */
+	domain?: string;
 	accent: string;
 	highlight: string;
+}
+
+export interface Figure {
+	value: string;
+	label: string;
+}
+
+export interface StackRow {
+	area: string;
+	tools: string;
 }
 
 export interface OpenSourceRepo {
@@ -23,26 +35,12 @@ export interface Pillar {
 	description: string;
 }
 
-export type SkillIconId =
-	| "frontend"
-	| "mobile"
-	| "desktop"
-	| "backend"
-	| "cloud"
-	| "iot";
-
-export interface StackCategory {
-	title: string;
-	description: string;
-	tags: readonly string[];
-	icon: SkillIconId;
-}
-
 export interface Translations {
 	meta: {
 		title: string;
 		description: string;
 		shortDescription: string;
+		jobTitle: string;
 		keywords: readonly string[];
 		ogImageAlt: string;
 	};
@@ -65,7 +63,9 @@ export interface Translations {
 	about: {
 		title: string;
 		paragraphs: readonly string[];
-		proofLine: string;
+		figures: readonly Figure[];
+		nowTitle: string;
+		now: string;
 	};
 	pillars: {
 		title: string;
@@ -75,16 +75,15 @@ export interface Translations {
 	stack: {
 		title: string;
 		subtitle: string;
-		technicalLabel: string;
-		categories: readonly StackCategory[];
-		leadershipLabel: string;
-		leadership: readonly Pillar[];
+		rows: readonly StackRow[];
 	};
 	work: {
 		title: string;
 		subtitle: string;
 		visitLive: string;
 		projects: readonly WorkProject[];
+		moreTitle: string;
+		more: readonly { name: string; href: string }[];
 	};
 	openSource: {
 		title: string;
@@ -94,7 +93,6 @@ export interface Translations {
 	};
 	contact: {
 		title: string;
-		titleEmphasis: string;
 		subtitle: string;
 	};
 	ui: {
@@ -104,7 +102,6 @@ export interface Translations {
 		location: string;
 		indexTitle: string;
 		colArea: string;
-		colWhat: string;
 		colTools: string;
 	};
 	footer: {
