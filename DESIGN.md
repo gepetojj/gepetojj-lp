@@ -61,6 +61,9 @@ sits there.
 
 - One cream stroke (`--color-ink`), 8 to 22px, with the mark's grain at the tip: ember on graphite,
   graphite on ember. Drawn by the scroll; the tip sits at 70% of the screen.
+- At the close the line itself draws the mark in one stroke, scrubbed by the scroll: stem, hook of the
+  J, waist, bowl of the P, back to the stem. Then a spring drops the grain to the waist and swells
+  the stroke to the mark's weight; scrolling up loosens the knot first, then undraws it.
 - The path is built from the real boxes marked `data-thread` (portrait, shot, index, statement,
   prose, band, band-head, stack, oss, mark) and rebuilt on every layout change. When a section
   moves, edit `route()`. The line may pass behind captures and never behind text: every section

@@ -1270,7 +1270,7 @@ figure {
 	background: var(--color-paper-sunk);
 }
 
-/* the line arrives at the top of the stem and the mark ties itself */
+/* the line runs into the stem and draws the mark: src/scripts/thread.ts */
 .closing-mark {
 	position: absolute;
 	top: 0;
@@ -1292,34 +1292,6 @@ figure {
 
 .closing-mark circle {
 	fill: var(--color-accent);
-}
-
-.has-thread .closing-mark path {
-	stroke-width: 2.6;
-	stroke-dasharray: 1 1;
-	stroke-dashoffset: 1;
-	visibility: hidden;
-	transition:
-		stroke-dashoffset 300ms var(--ease-in-out),
-		stroke-width 300ms var(--ease-in-out),
-		visibility 0s 300ms;
-}
-
-.has-thread .closing-mark circle {
-	opacity: 0;
-}
-
-.has-thread .closing-mark.is-tied path {
-	stroke-width: 6;
-	stroke-dashoffset: 0;
-	visibility: visible;
-	transition:
-		stroke-dashoffset 1100ms var(--ease-in-out),
-		stroke-width 1400ms var(--ease-out) 300ms;
-}
-
-.has-thread .closing-mark.is-tied circle {
-	opacity: 1;
 }
 
 .closing-lead {

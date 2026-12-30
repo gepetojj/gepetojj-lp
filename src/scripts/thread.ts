@@ -2,9 +2,10 @@
  * The laço: one line that runs down the whole page.
  *
  * It is the stroke of the mark. It lassoes the portrait in the hero, weaves
- * behind the captures, takes the free column beside each section and ends in
- * the stem of the J and the P, where the mark ties itself. The tip carries
- * the mark's ember grain.
+ * behind the captures, takes the free column beside each section and ends by
+ * drawing the mark in one stroke: down the stem, around the hook of the J,
+ * through the waist, around the bowl of the P and back to the stem. Then the
+ * grain it carries drops to the waist and the stroke swells to its weight.
  *
  * The path is built from the real boxes on the page, so it never crosses
  * text, and is rebuilt whenever the layout changes. Under reduced motion it
@@ -25,6 +26,13 @@ interface Box {
 const WIDE = 960;
 const TIP_AT = 0.7; // where on the screen the tip sits while scrolling
 const FOLLOW = 5.5; // how tightly the tip follows the scroll, per second
+const MARK_DONE_AT = 0.3; // the mark is whole when its top is this far down
+const MARK_STROKE = 6; // the mark's own weights, on its 64 grid
+const MARK_GRAIN = 3.4;
+const WAIST: Point = [32, 32];
+// the knot: a spring, slightly loose, so the weight lands
+const STIFFNESS = 130;
+const LOOSENESS = 14;
 
 const n = (v: number) => v.toFixed(1);
 const cubic = (a: Point, b: Point, to: Point) =>
@@ -38,9 +46,21 @@ export function startThread(page: HTMLElement, calm: boolean) {
 	const grain = back?.querySelector<SVGCircleElement>("circle");
 	const figure = page.querySelector<HTMLElement>("[data-thread='portrait']");
 	const mark = page.querySelector<HTMLElement>("[data-thread='mark']");
-	if (!back || !front || !line || !over || !grain || !figure || !mark) return;
+	const knot = mark?.querySelector<SVGPathElement>("path");
+	const seed = mark?.querySelector<SVGCircleElement>("circle");
+	if (!back || !front || !line || !over || !grain || !figure) return;
+	if (!mark || !knot || !seed) return;
 
-	let total = 0;
+	const knotUnits = knot.getTotalLength();
+	knot.style.strokeDasharray = `${knotUnits} ${knotUnits}`;
+
+	let total = 0; // the line, down to the top of the stem
+	let whole = 0; // the line and the mark
+	let unit = 1; // px per unit of the mark's grid
+	let weight = 8; // px, the line's stroke
+	let markTop = 0;
+	let tied = calm ? 1 : 0; // 0 a line, 1 the mark
+	let tiedSpeed = 0;
 	let overFrom = 0;
 	let overLength = 0;
 	let heroLength = 0;
@@ -146,7 +166,7 @@ export function startThread(page: HTMLElement, calm: boolean) {
 			svg.style.setProperty("--thread", `${stroke}px`);
 		}
 		grain.setAttribute("r", n(stroke * 0.6));
-		mark.style.setProperty("--thread", `${stroke}px`);
+		weight = stroke;
 
 		// the lasso, in thousandths of the portrait's own square
 		const f = box(figure);
@@ -193,11 +213,12 @@ export function startThread(page: HTMLElement, calm: boolean) {
 			from = out;
 		}
 
-		// into the stem of the mark (viewBox 12 2 42 60), down to its waist
+		// into the top of the stem (viewBox 12 2 42 60); the mark takes over
 		const m = box(mark);
-		const stem = m.x + ((32 - 12) / 42) * m.w;
-		go([stem, m.y + (3 / 60) * m.h]);
-		d += `L${n(stem)} ${n(m.y + (30 / 60) * m.h)}`;
+		unit = m.w / 42;
+		markTop = m.y + 3 * unit;
+		go([m.x + (32 - 12) * unit, markTop]);
+		d += "v3"; // laps under the stem, so no seam shows
 
 		const measure = (path: string) => {
 			line.setAttribute("d", path);
@@ -206,7 +227,9 @@ export function startThread(page: HTMLElement, calm: boolean) {
 		overFrom = measure(enter);
 		overLength = measure(enter + cross) - overFrom;
 		heroLength = measure(enter + cross + leave);
+		const complete = whole > 0 && drawn >= whole;
 		total = measure(enter + cross + leave + d);
+		whole = total + knotUnits * unit;
 		over.setAttribute(
 			"d",
 			`M${n(crossStart[0])} ${n(crossStart[1])}${cross}`,
@@ -223,16 +246,24 @@ export function startThread(page: HTMLElement, calm: boolean) {
 		}
 		line.style.strokeDasharray = `${total} ${total}`;
 		over.style.strokeDasharray = `${overLength} ${overLength}`;
-		if (calm) drawn = total;
-		drawn = Math.min(drawn, total);
+		drawn = calm || complete ? whole : Math.min(drawn, whole);
 		paint();
 		start();
 	};
 
 	const target = () => {
-		if (calm) return total;
+		if (calm) return whole;
 		const room = document.documentElement.scrollHeight - innerHeight;
-		if (scrollY >= room - 4) return total;
+		const done = Math.min(room - 4, markTop - innerHeight * MARK_DONE_AT);
+		if (scrollY >= done) return whole;
+		const begin = Math.min(
+			markTop - innerHeight * TIP_AT,
+			done - innerHeight * 0.2,
+		);
+		if (scrollY > begin)
+			return (
+				total + ((whole - total) * (scrollY - begin)) / (done - begin)
+			);
 		const y = scrollY + innerHeight * TIP_AT;
 		let lo = 0;
 		let hi = samples.length - 1;
@@ -246,10 +277,11 @@ export function startThread(page: HTMLElement, calm: boolean) {
 	};
 
 	const paint = () => {
-		line.style.strokeDashoffset = `${total - drawn}`;
+		const run = Math.min(drawn, total);
+		line.style.strokeDashoffset = `${total - run}`;
 		const crossed = Math.max(0, Math.min(overLength, drawn - overFrom));
 		over.style.strokeDashoffset = `${overLength - crossed}`;
-		const tip = line.getPointAtLength(drawn);
+		const tip = line.getPointAtLength(run);
 		grain.setAttribute("cx", n(tip.x));
 		grain.setAttribute("cy", n(tip.y));
 		// ember on graphite, graphite on ember
@@ -257,11 +289,49 @@ export function startThread(page: HTMLElement, calm: boolean) {
 			"on-field",
 			fields.some((field) => tip.y > field.y && tip.y < field.b),
 		);
-		const tied = drawn > total - 6;
 		// in front of the chest the back line is hidden, so the grain waits
 		const hidden = crossed > 0 && crossed < overLength;
-		grain.style.opacity = tied || hidden ? "0" : "1";
-		mark.classList.toggle("is-tied", tied);
+		grain.style.opacity = hidden ? "0" : "1";
+		paintMark();
+	};
+
+	const paintMark = () => {
+		const units = Math.min(knotUnits, Math.max(0, (drawn - total) / unit));
+		const inMark = units > 0;
+		knot.style.visibility = inMark ? "" : "hidden";
+		seed.style.visibility = inMark ? "" : "hidden";
+		grain.style.visibility = inMark ? "hidden" : "";
+		if (!inMark) return;
+		const mix = (a: number, b: number) => a + (b - a) * tied;
+		const at = knot.getPointAtLength(units);
+		knot.style.strokeDashoffset = `${knotUnits - units}`;
+		knot.style.strokeWidth = mix(weight / unit, MARK_STROKE).toFixed(3);
+		seed.setAttribute("cx", mix(at.x, WAIST[0]).toFixed(3));
+		seed.setAttribute("cy", mix(at.y, WAIST[1]).toFixed(3));
+		seed.setAttribute(
+			"r",
+			mix((weight * 0.6) / unit, MARK_GRAIN).toFixed(3),
+		);
+	};
+
+	/** Ties or loosens the knot; true while it is still moving. */
+	const settle = (dt: number, tie: boolean) => {
+		if (!tie) {
+			// the grain climbs back to the end of the stroke before it undraws
+			tied = Math.max(0, tied - dt * 6);
+			tiedSpeed = 0;
+			return tied > 0;
+		}
+		for (let i = 0; i < 4; i++) {
+			const h = dt / 4;
+			tiedSpeed += ((1 - tied) * STIFFNESS - tiedSpeed * LOOSENESS) * h;
+			tied += tiedSpeed * h;
+		}
+		if (Math.abs(1 - tied) > 0.001 || Math.abs(tiedSpeed) > 0.01)
+			return true;
+		tied = 1;
+		tiedSpeed = 0;
+		return false;
 	};
 
 	const tick = (now: number) => {
@@ -269,15 +339,19 @@ export function startThread(page: HTMLElement, calm: boolean) {
 		const dt = Math.min(0.05, (now - last) / 1000);
 		last = now;
 		const goal = target();
-		const gap = goal - drawn;
-		if (Math.abs(gap) < 0.8) {
-			drawn = goal;
+		const tie = goal === whole && whole - drawn < weight;
+		const tying = settle(dt, tie);
+		// going back up, the knot loosens first
+		if (!tie && tying) {
 			paint();
+			raf = requestAnimationFrame(tick);
 			return;
 		}
-		drawn += gap * (1 - Math.exp(-dt * FOLLOW));
+		const gap = goal - drawn;
+		const arrived = Math.abs(gap) < 0.8;
+		drawn = arrived ? goal : drawn + gap * (1 - Math.exp(-dt * FOLLOW));
 		paint();
-		raf = requestAnimationFrame(tick);
+		if (!arrived || tying) raf = requestAnimationFrame(tick);
 	};
 	const start = () => {
 		if (raf || calm) return;
