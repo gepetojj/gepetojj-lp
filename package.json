@@ -4,31 +4,45 @@
 	"type": "module",
 	"version": "0.0.1",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=22.18.0"
 	},
 	"scripts": {
 		"dev": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
+		"test": "node --test \"src/**/*.test.ts\"",
+		"test:site": "BLOG_DRAFTS=1 astro build && node --test tests/site.test.ts",
+		"test:prod": "astro build && node --test tests/production.test.ts",
+		"check": "astro check",
 		"lint": "biome check --fix",
 		"commit": "git cz"
 	},
 	"dependencies": {
 		"@astrojs/check": "^0.9.9",
+		"@astrojs/mdx": "^6.0.3",
+		"@astrojs/rss": "^4.0.20",
 		"@astrojs/sitemap": "^3.7.3",
 		"@astrojs/vercel": "^10.0.8",
+		"@fontsource/schibsted-grotesk": "^5.3.1",
 		"@tailwindcss/vite": "^4.3.1",
 		"astro": "^6.4.7",
 		"ogl": "1.0.11",
+		"remark-gfm": "^4.0.1",
+		"remark-mdx": "^3.2.0",
+		"remark-parse": "^11.0.0",
+		"satori": "^0.67.2",
 		"sharp": "^0.35.1",
 		"tailwindcss": "^4.3.1",
-		"typescript": "^6.0.3"
+		"typescript": "^6.0.3",
+		"unified": "^11.0.5"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.0",
+		"@types/mdast": "^4.0.4",
 		"commitizen": "^4.3.2",
 		"cz-conventional-changelog": "^3.3.0",
+		"mdast-util-mdx": "^3.0.0",
 		"playwright": "1.51.0"
 	},
 	"config": {

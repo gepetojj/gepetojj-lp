@@ -304,6 +304,25 @@ const es: Translations = {
 		],
 		githubCta: "Perfil de GitHub",
 	},
+	blog: {
+		nav: "Blog",
+		title: "Blog",
+		description:
+			"Textos de João Nobre sobre proyectos, inteligencia artificial, electrónica y lo que más le llame la atención.",
+		latest: "Del blog",
+		all: "Todos los textos",
+		minutes: (n) => `${n} min de lectura`,
+		updated: "Actualizado el",
+		inLanguage: {
+			"pt-br": "en portugués",
+			en: "en inglés",
+			es: "en español",
+		},
+		project: "El proyecto de este texto",
+		related: "Otros textos",
+		note: "Nota",
+		draft: "Borrador",
+	},
 	contact: {
 		title: "Hablemos.",
 		subtitle:

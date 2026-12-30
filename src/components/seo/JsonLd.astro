@@ -1,92 +1,11 @@
 ---
-import { SITE, absoluteUrl } from "../../config/site";
-import type { Locale, Translations } from "../../i18n";
-import { getHtmlLang } from "../../i18n";
+import { toJsonLd } from "../../lib/seo";
 
 interface Props {
-	locale: Locale;
-	t: Translations;
-	canonical: string;
+	graph: object;
 }
 
-const { locale, t, canonical } = Astro.props;
-const language = getHtmlLang(locale);
-
-const personId = `${canonical}#person`;
-const websiteId = `${canonical}#website`;
-const webpageId = `${canonical}#webpage`;
-const profilePageId = `${canonical}#profilepage`;
-
-const graph = {
-	"@context": "https://schema.org",
-	"@graph": [
-		{
-			"@type": "WebSite",
-			"@id": websiteId,
-			url: canonical,
-			name: `${SITE.author.alternateName} | ${SITE.author.name}`,
-			alternateName: SITE.author.alternateName,
-			description: t.meta.description,
-			inLanguage: language,
-			publisher: { "@id": personId },
-		},
-		{
-			"@type": "ProfilePage",
-			"@id": profilePageId,
-			url: canonical,
-			name: t.meta.title,
-			description: t.meta.description,
-			inLanguage: language,
-			isPartOf: { "@id": websiteId },
-			mainEntity: { "@id": personId },
-			about: { "@id": personId },
-		},
-		{
-			"@type": "WebPage",
-			"@id": webpageId,
-			url: canonical,
-			name: t.meta.title,
-			description: t.meta.description,
-			inLanguage: language,
-			isPartOf: { "@id": websiteId },
-			about: { "@id": personId },
-			primaryImageOfPage: {
-				"@type": "ImageObject",
-				url: absoluteUrl(SITE.ogImage),
-				width: 1200,
-				height: 630,
-			},
-		},
-		{
-			"@type": "Person",
-			"@id": personId,
-			name: SITE.author.name,
-			alternateName: SITE.author.alternateName,
-			givenName: SITE.author.givenName,
-			familyName: SITE.author.familyName,
-			url: SITE.url,
-			jobTitle: t.meta.jobTitle,
-			description: t.meta.shortDescription,
-			image: absoluteUrl(SITE.ogImage),
-			worksFor: {
-				"@type": "Organization",
-				name: SITE.author.worksFor.name,
-				url: SITE.author.worksFor.url,
-			},
-			alumniOf: {
-				"@type": "CollegeOrUniversity",
-				name: "Instituto Federal de Alagoas",
-			},
-			address: {
-				"@type": "PostalAddress",
-				addressRegion: SITE.author.location.region,
-				addressCountry: SITE.author.location.country,
-			},
-			knowsAbout: t.meta.keywords.slice(2),
-			sameAs: SITE.author.sameAs,
-		},
-	],
-};
+const { graph } = Astro.props;
 ---
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+<script is:inline type="application/ld+json" set:html={toJsonLd(graph)} />

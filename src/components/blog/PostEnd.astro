@@ -1,0 +1,48 @@
+---
+import type { Translations } from "../../i18n";
+import { blogPath, relatedTo } from "../../lib/blog/select";
+import type { Post } from "../../lib/blog/types";
+import PostList from "./PostList.astro";
+
+interface Props {
+	post: Post;
+	posts: Post[];
+	t: Translations;
+}
+
+const { post, posts, t } = Astro.props;
+
+const known = [...t.work.projects, ...t.openSource.repos];
+const project = known.find(({ name }) => name === post.data.project);
+if (post.data.project && !project) {
+	throw new Error(
+		`${post.key}/${post.locale}: projeto "${post.data.project}" não está em work.projects nem em openSource.repos`,
+	);
+}
+const related = relatedTo(posts, post);
+---
+
+<div class="post-end">
+	{
+		project?.href && (
+			<section>
+				<h2>{t.blog.project}</h2>
+				<p class="post-end-project">
+					<a href={project.href} target="_blank" rel="noopener">
+						{project.name}
+					</a>
+				</p>
+				<p>{project.description}</p>
+			</section>
+		)
+	}
+	{
+		related.length > 0 && (
+			<section>
+				<h2>{t.blog.related}</h2>
+				<PostList items={related} locale={post.locale} t={t} titleTag="h3" />
+			</section>
+		)
+	}
+	<a href={blogPath(post.locale)} class="text-link">{t.blog.all}</a>
+</div>

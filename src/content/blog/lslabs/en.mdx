@@ -1,0 +1,116 @@
+---
+title: I built a circuit simulator because of a button that calls the waiter
+description: The circuit, the code and the radio had to work together, and I knew of no program that could test all three at once.
+slug: circuit-firmware-radio-simulator
+publishedAt: 2026-12-30
+original: false
+draft: false
+project: LS Labs
+---
+
+import Link from "./Link.astro";
+
+I was developing a table call system for restaurants. Each table has a button, and a receiver on the counter shows
+which table called. The waiter goes there without the customer having to wave, call out or go looking for someone.
+
+It sounds simple, but a device like this has three parts that can go wrong: the electrical side, which is how the
+components are connected; the code running on the chip; and the wireless link, a 433 MHz radio the system depends on
+completely. I had simulators for the electrical side and simulators for the code. What I wanted was to see
+everything working at the same time, and I knew of nothing that did that.
+
+I searched briefly and found nothing. So I made my own,
+[LS Labs](https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=blog).
+
+## The restaurant's questions
+
+My doubts went beyond the board. They were about the place where it would live:
+
+- Can it serve a restaurant with indoor and outdoor areas, with the outdoor part farther away and walls and glass in
+  between?
+- What happens to the signal as the distance grows?
+- Do several buttons in the same room get in each other's way?
+
+I could have found out by building everything. But that costs money and time, and there is always the chance of
+soldering something wrong and losing a component.
+
+## Why a Mac app
+
+I had already made cross-platform apps with Electron, but never a native one, let alone for macOS. I already wanted
+to learn, and this was the opportunity.
+
+The interface is in SwiftUI. The engine is in Rust, to be fast, and simulates three things on the same timeline:
+
+- **The circuit.** The path here was already well established: the engine uses the classic methods of the SPICE
+  family of simulators, and the tests compare its results with those of [ngspice](https://ngspice.sourceforge.io/).
+- **The code.** A [PlatformIO](https://platformio.org/) project is compiled and the program runs on an emulated
+  microcontroller, inside the circuit. It is the same code that goes on the board.
+- **The radio.** The signal leaves one antenna, weakens with distance and walls, competes with noise and arrives at
+  the other.
+
+It was meant to be a mix of AutoCAD, Tinkercad and simulators in general, all in a single program.
+
+## What the bench taught
+
+The circuit and the code had something to be compared with. For the radio, the way was to test in the real world.
+
+On the bench, the receiver only worked well when it was plugged into the Mac's USB port. The likely reason is that an
+antenna like this needs a second conductor, connected to the circuit's ground, to work against. By accident, the USB
+cable was playing that part. With a 17 cm wire on the ground pin, a quarter of the wavelength at 433 MHz, the
+receiver started working on a phone charger too.
+
+The simulator saw none of this, because it assumed an antenna with an ideal ground. Today it calculates that loss.
+You can compare it with the walls that worried me so much:
+
+<Piece
+	alt="A button on a table and a receiver on the counter, with controls for distance, wall, glass and ground wire that change the signal margin"
+	caption="Turn the wall off, then put the wire back. The values were calculated by LS Labs, not measured: use them to compare options, not to promise range."
+>
+	<Link
+		lang="en"
+		labels={{
+			table: "table",
+			counter: "counter",
+			distance: "Distance",
+			legend: "What weakens the signal",
+			brick: "15 cm brick wall",
+			glass: "6 mm glass",
+			bare: "Receiver without the 17 cm wire",
+			margin: "{n} dB of margin left",
+		}}
+	/>
+</Piece>
+
+For every 3 dB lost, the power that arrives drops by about half. That is what the wall costs. The missing wire costs
+15 dB, which leaves about one thirtieth of the power. By the simulator's math, forgetting a piece of wire costs more
+than four walls.[^1]
+
+[^1]: The calculation uses the STX882 and SRX882S modules, at 5 V, with the antennas 0.8 m and 1.1 m above the ground.
+    The walls follow recommendation [ITU-R P.2040](https://www.itu.int/rec/R-REC-P.2040/), which for brick is only
+    valid from 1 GHz; at 433 MHz it is an extrapolation. The loss without the wire is an estimate and should be read
+    as the worst case.
+
+The buttons also get in each other's way. In simulations with one press per table, all at random moments within a
+second and a half, a single button was always heard. With two, 85% of the calls arrived. With five, only 26%.[^2]
+
+[^2]: Average of 10 simulations in an open field, with the buttons 3 to 9 meters from the receiver. It is a bad case
+    on purpose: in a restaurant, five tables rarely call within the same second and a half.
+
+## What it still doesn't know
+
+Move the distance and the piece will say there is signal to spare at 60 meters. On the bench, the range was about 10
+meters, unstable, and it changed with the angle of the antenna. The model is still optimistic, and it takes better
+measurements to fix that. This is why LS Labs shows, next to each number, whether it came from the component's
+datasheet, from theory or from an estimate.
+
+There is also no 3D view of the board or the components. Everything is in the schematic, in 2D, because for my case 3D
+wasn't that relevant and would have taken a lot of development time.
+
+## Where this is going
+
+LS Labs was born as an internal tool, to grow as my projects ask for it. Wi-Fi and Bluetooth are candidates. It also
+talks to AI agents: instead of only reading my code, the agent can run the simulation, see where it went wrong and
+suggest another component.
+
+Along the way, I saw that it could be useful to other people. I have thought about taking it to the labs at IFAL, the
+federal institute in Brazil where I did my technical course in electrical and electronics, so students and teachers
+could run simulations in class. That idea is still in the drawer, and it may stay there.

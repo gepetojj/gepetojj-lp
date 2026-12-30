@@ -1,0 +1,109 @@
+---
+import { render } from "astro:content";
+import BlogFooter from "../../../components/blog/BlogFooter.astro";
+import Note from "../../../components/blog/Note.astro";
+import Piece from "../../../components/blog/Piece.astro";
+import PostEnd from "../../../components/blog/PostEnd.astro";
+import Nav from "../../../components/portfolio/Nav.astro";
+import { SITE, absoluteUrl } from "../../../config/site";
+import { getHtmlLang, useTranslations } from "../../../i18n";
+import Layout from "../../../layouts/Layout.astro";
+import { localeParam } from "../../../lib/blog/paths";
+import { getPosts, type PostEntry } from "../../../lib/blog/posts";
+import { postGraph } from "../../../lib/blog/schema";
+import {
+	feedPath,
+	formatDate,
+	markdownPath,
+	ogPath,
+	postPath,
+	publishedIn,
+	readingMinutes,
+	versionsOf,
+} from "../../../lib/blog/select";
+
+export async function getStaticPaths() {
+	return (await getPosts()).map((post) => ({
+		params: { locale: localeParam(post.locale), slug: post.data.slug },
+		props: { post },
+	}));
+}
+
+interface Props {
+	post: PostEntry;
+}
+
+const { post } = Astro.props;
+const { locale, data } = post;
+const t = useTranslations(locale);
+const posts = await getPosts();
+const versions = versionsOf(posts, post.key);
+const { Content } = await render(post.entry);
+const canonical = absoluteUrl(postPath(post));
+const alternates = versions.map((version) => ({
+	locale: version.locale,
+	href: absoluteUrl(postPath(version)),
+	hreflang: getHtmlLang(version.locale),
+}));
+const day = (date: Date) => date.toISOString().slice(0, 10);
+---
+
+<Layout
+	locale={locale}
+	title={`${data.title} · ${SITE.author.name}`}
+	description={data.description}
+	canonical={canonical}
+	alternates={alternates}
+	defaultHref={alternates[0].href}
+	ogType="article"
+	ogImageAlt={data.title}
+	article={{ published: data.publishedAt, modified: data.updatedAt }}
+	graph={postGraph(post, t)}
+	ogImage={ogPath(post)}
+	markdown={markdownPath(post)}
+	feed={publishedIn(posts, locale).length > 0 ? feedPath(locale) : undefined}
+	noindex={data.draft}
+>
+	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>
+	<Nav
+		t={t}
+		locale={locale}
+		showBlog
+		alternates={versions.map((version) => ({
+			locale: version.locale,
+			href: postPath(version),
+		}))}
+	/>
+	<main id="conteudo" class="blog container">
+		<article class="post">
+			<header class="post-head">
+				<h1>{data.title}</h1>
+				<p class="post-meta">
+					<time datetime={day(data.publishedAt)}>
+						{formatDate(data.publishedAt, locale)}
+					</time>
+					{
+						data.updatedAt && (
+							<span>
+								{t.blog.updated}{" "}
+								<time datetime={day(data.updatedAt)}>
+									{formatDate(data.updatedAt, locale)}
+								</time>
+							</span>
+						)
+					}
+					<span>{t.blog.minutes(readingMinutes(post.body))}</span>
+					{data.draft && <span>{t.blog.draft}</span>}
+				</p>
+			</header>
+			<div class="prose">
+				<Content components={{ Piece, Note }} />
+			</div>
+		</article>
+		<PostEnd post={post} posts={posts} t={t} />
+	</main>
+	<BlogFooter t={t} locale={locale} />
+	<script>
+		import "../../../scripts/nav.ts";
+	</script>
+</Layout>

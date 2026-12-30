@@ -1,0 +1,13 @@
+---
+interface Props {
+	/** Bold opening, such as "Para quem nunca viu". */
+	label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<aside class="note">
+	{label && <p class="note-label">{label}</p>}
+	<slot />
+</aside>

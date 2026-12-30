@@ -1,0 +1,212 @@
+---
+import {
+	LOSS,
+	MAX_METRES,
+	OBSTACLES,
+	margin,
+	tableAt,
+	type Obstacle,
+} from "./link";
+
+interface Props {
+	labels: Record<Obstacle, string> & {
+		table: string;
+		counter: string;
+		distance: string;
+		legend: string;
+		/** `{n}` is the number. */
+		margin: string;
+	};
+	lang: string;
+}
+
+const { labels, lang } = Astro.props;
+const metres = 10;
+const on: Obstacle[] = ["brick", "bare"];
+const x = tableAt(metres);
+const number = (value: number, digits: number) =>
+	value.toLocaleString(lang, {
+		minimumFractionDigits: digits,
+		maximumFractionDigits: digits,
+	});
+---
+
+<blog-radio-link data-lang={lang} data-margin={labels.margin}>
+	<svg viewBox="0 0 320 104" fill="none" aria-hidden="true">
+		<path class="floor" d="M8 84H312"></path>
+		<g data-table transform={`translate(${x} 0)`}>
+			<path d="M16 84V58M4 58H28"></path>
+			<circle class="button" cx="16" cy="53" r="4"></circle>
+			<text x="16" y="100" text-anchor="middle">{labels.table}</text>
+		</g>
+		<path data-ray d={`M${26 + x} 50H284`} stroke-dasharray="2 5"></path>
+		<text data-metres x="228" y="40" text-anchor="middle">{metres} m</text>
+		<path data-part="brick" class="brick" d="M130 20V84"></path>
+		<path data-part="glass" class="glass" d="M180 20V84" {...{ hidden: true }}></path>
+		<path d="M288 84V58H312V84M300 58V40"></path>
+		<path data-wire class="wire" d="M288 62H276V80" {...{ hidden: true }}></path>
+		<text x="312" y="100" text-anchor="end">{labels.counter}</text>
+	</svg>
+
+	<p class="total" aria-live="polite">
+		{labels.margin.replace("{n}", number(margin(metres, on), 0))}
+	</p>
+
+	<fieldset>
+		<legend>{labels.legend}</legend>
+		{
+			OBSTACLES.map((name) => (
+				<label class="row">
+					<input type="checkbox" value={name} checked={on.includes(name)} />
+					<span>{labels[name]}</span>
+					<span class="db">−{number(LOSS[name], 1)} dB</span>
+					<span
+						class="bar"
+						style={`--share: ${(100 * LOSS[name]) / LOSS.bare}%`}
+					/>
+				</label>
+			))
+		}
+	</fieldset>
+
+	<label class="piece-control">
+		<span>{labels.distance}</span>
+		<output>{metres} m</output>
+		<input type="range" min="1" max={MAX_METRES} value={metres} />
+	</label>
+</blog-radio-link>
+
+<style>
+	svg {
+		display: block;
+		width: 100%;
+		max-width: 34rem;
+		margin-inline: auto;
+		overflow: visible;
+	}
+	path,
+	circle {
+		stroke: var(--color-ink);
+		stroke-width: 2;
+	}
+	.floor {
+		stroke: var(--color-rule);
+	}
+	[data-ray],
+	.wire {
+		stroke: var(--color-accent);
+	}
+	.button {
+		fill: var(--color-accent);
+		stroke: none;
+	}
+	.brick {
+		stroke-width: 9;
+	}
+	.glass {
+		stroke: var(--color-muted);
+		stroke-width: 3;
+	}
+	[hidden] {
+		display: none;
+	}
+	text {
+		fill: var(--color-muted);
+		font-size: 11px;
+	}
+	.total {
+		margin: var(--space-md) 0;
+		font-size: var(--text-lg);
+		font-variant-numeric: tabular-nums;
+	}
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	legend {
+		padding: 0;
+		color: var(--color-muted);
+		font-size: var(--text-sm);
+	}
+	.row {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 0 var(--space-sm);
+		min-height: 44px;
+		padding-block: var(--space-2xs);
+		cursor: pointer;
+	}
+	.row input {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0;
+		accent-color: var(--color-accent);
+	}
+	.bar {
+		grid-column: 2 / -1;
+		width: max(2px, var(--share));
+		height: 6px;
+		border-radius: var(--radius-pill);
+		background: var(--color-rule);
+	}
+	.row:has(:checked) .bar {
+		background: var(--color-accent);
+	}
+	:global(html:not(.js)) .row input {
+		visibility: hidden;
+		width: 0;
+	}
+</style>
+
+<script>
+	import { OBSTACLES, margin, tableAt, type Obstacle } from "./link";
+
+	class BlogRadioLink extends HTMLElement {
+		connectedCallback() {
+			const range = this.querySelector<HTMLInputElement>("[type=range]");
+			const output = this.querySelector("output");
+			const total = this.querySelector(".total");
+			const table = this.querySelector("[data-table]");
+			const ray = this.querySelector("[data-ray]");
+			if (!range || !output || !total || !table || !ray) return;
+
+			const draw = () => {
+				const metres = Number(range.value);
+				const on = OBSTACLES.filter(
+					(name) =>
+						this.querySelector<HTMLInputElement>(`[value=${name}]`)
+							?.checked,
+				) as Obstacle[];
+				const x = tableAt(metres);
+				table.setAttribute("transform", `translate(${x} 0)`);
+				ray.setAttribute("d", `M${26 + x} 50H284`);
+				for (const name of OBSTACLES) {
+					this.querySelector(`[data-part=${name}]`)?.toggleAttribute(
+						"hidden",
+						!on.includes(name),
+					);
+				}
+				this.querySelector("[data-wire]")?.toggleAttribute(
+					"hidden",
+					on.includes("bare"),
+				);
+				output.value = `${metres} m`;
+				this.querySelector("[data-metres]")?.replaceChildren(
+					output.value,
+				);
+				range.setAttribute("aria-valuetext", output.value);
+				total.textContent = (this.dataset.margin ?? "").replace(
+					"{n}",
+					margin(metres, on).toLocaleString(this.dataset.lang, {
+						maximumFractionDigits: 0,
+					}),
+				);
+			};
+			this.addEventListener("input", draw);
+			draw();
+		}
+	}
+	customElements.define("blog-radio-link", BlogRadioLink);
+</script>

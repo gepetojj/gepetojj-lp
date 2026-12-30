@@ -1,0 +1,110 @@
+---
+import BlogFooter from "../../../components/blog/BlogFooter.astro";
+import PostList from "../../../components/blog/PostList.astro";
+import Nav from "../../../components/portfolio/Nav.astro";
+import { SITE, absoluteUrl } from "../../../config/site";
+import {
+	DEFAULT_LOCALE,
+	getHtmlLang,
+	LOCALES,
+	type Locale,
+	useTranslations,
+} from "../../../i18n";
+import Layout from "../../../layouts/Layout.astro";
+import { localePaths } from "../../../lib/blog/paths";
+import { getPosts } from "../../../lib/blog/posts";
+import {
+	blogPath,
+	feedPath,
+	listFor,
+	postPath,
+	publishedIn,
+} from "../../../lib/blog/select";
+import {
+	PERSON_ID,
+	personNode,
+	WEBSITE_ID,
+	websiteNode,
+} from "../../../lib/seo";
+
+export async function getStaticPaths() {
+	return localePaths(await getPosts());
+}
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = await getPosts();
+const items = listFor(posts, locale);
+const hasFeed = publishedIn(posts, locale).length > 0;
+const canonical = absoluteUrl(blogPath(locale));
+const alternates = LOCALES.map((code) => ({
+	locale: code,
+	href: absoluteUrl(blogPath(code)),
+	hreflang: getHtmlLang(code),
+}));
+
+const graph = {
+	"@context": "https://schema.org",
+	"@graph": [
+		websiteNode(),
+		{
+			"@type": "Blog",
+			"@id": `${canonical}#blog`,
+			url: canonical,
+			name: `${t.blog.title}, ${SITE.author.name}`,
+			description: t.blog.description,
+			inLanguage: getHtmlLang(locale),
+			isPartOf: { "@id": WEBSITE_ID },
+			author: { "@id": PERSON_ID },
+			blogPost: items.map(({ post }) => ({
+				"@type": "BlogPosting",
+				headline: post.data.title,
+				url: absoluteUrl(postPath(post)),
+				datePublished: post.data.publishedAt.toISOString(),
+				author: { "@id": PERSON_ID },
+			})),
+		},
+		personNode(t),
+	],
+};
+---
+
+<Layout
+	locale={locale}
+	title={`${t.blog.title} · ${SITE.author.name}`}
+	description={t.blog.description}
+	canonical={canonical}
+	alternates={alternates}
+	defaultHref={absoluteUrl(blogPath(DEFAULT_LOCALE))}
+	ogType="website"
+	ogImageAlt={t.meta.ogImageAlt}
+	graph={graph}
+	feed={hasFeed ? feedPath(locale) : undefined}
+	noindex={posts.every((post) => post.data.draft)}
+>
+	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>
+	<Nav
+		t={t}
+		locale={locale}
+		showBlog
+		alternates={LOCALES.map((code) => ({ locale: code, href: blogPath(code) }))}
+	/>
+	<main id="conteudo" class="blog container">
+		<header class="blog-head">
+			<h1>{t.blog.title}</h1>
+			<p class="lead">{t.blog.description}</p>
+		</header>
+		<div class="blog-column">
+			<PostList items={items} locale={locale} t={t} />
+			{hasFeed && <a href={feedPath(locale)} class="text-link">RSS</a>}
+		</div>
+	</main>
+	<BlogFooter t={t} locale={locale} />
+	<script>
+		import "../../../scripts/nav.ts";
+	</script>
+</Layout>

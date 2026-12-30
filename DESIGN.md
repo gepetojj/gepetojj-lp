@@ -90,6 +90,13 @@ sits there.
 7. **Open source.** Rows on nine columns.
 8. **Close.** The question, the email, and the mark tied by the line.
 
+## The blog
+
+One reading column (4 to 12) on the same grid, graphite only, styled in `src/styles/blog.css`. The laço stays
+on the portfolio: each post brings its own interactive piece, and the footer carries the still mark. The
+three newest posts sit under Open source, in the column the line already leaves free. Share images are built
+from the title by `src/lib/blog/og.ts`. How to prepare a post: [docs/blog.md](docs/blog.md).
+
 ## Rules
 
 - Every colour and face through `tokens.css`; spacing through `--space-*`.

@@ -1,0 +1,116 @@
+---
+title: Hice un simulador de circuitos por culpa de un botón para llamar al camarero
+description: El circuito, el código y la radio tenían que funcionar juntos, y yo no conocía un programa que probara los tres a la vez.
+slug: simulador-circuito-codigo-radio
+publishedAt: 2026-12-30
+original: false
+draft: false
+project: LS Labs
+---
+
+import Link from "./Link.astro";
+
+Estaba desarrollando un sistema para llamar desde las mesas de un restaurante. Cada mesa tiene un botón, y en el
+mostrador hay un receptor que muestra qué mesa llamó. El camarero va hasta allí sin que el cliente tenga que agitar la
+mano, llamar en voz alta o salir a buscar a alguien.
+
+Parece simple, pero un aparato así tiene tres partes que pueden fallar: la eléctrica, que es la conexión de los
+componentes; el código que corre en el chip; y la comunicación inalámbrica, una radio de 433 MHz de la que el sistema
+depende por completo. Yo tenía simuladores para la parte eléctrica y simuladores para el código. Lo que quería era ver
+todo funcionando al mismo tiempo, y no conocía nada que lo hiciera.
+
+Busqué brevemente y no encontré nada. Así que hice el mío,
+[LS Labs](https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=blog).
+
+## Las preguntas del restaurante
+
+Mis dudas iban más allá de la placa. Eran sobre el lugar donde iba a estar:
+
+- ¿Puede atender un restaurante con zona interior y exterior, con la parte de fuera más lejos y paredes y vidrios en
+  medio?
+- ¿Qué pasa con la señal cuando aumenta la distancia?
+- ¿Varios botones en el mismo salón se estorban entre sí?
+
+Se podía descubrir montándolo todo. Pero eso cuesta dinero y tiempo, y siempre existe la posibilidad de soldar algo mal
+y perder un componente.
+
+## Por qué una aplicación de Mac
+
+Ya había hecho aplicaciones multiplataforma con Electron, pero nunca una nativa, y menos aún para macOS. Ya quería
+aprender, y esta fue la oportunidad.
+
+La interfaz es en SwiftUI. El motor es en Rust, para ser rápido, y simula tres cosas en la misma línea de tiempo:
+
+- **El circuito.** Aquí el camino ya estaba bien establecido: el motor usa los métodos clásicos de los simuladores de la
+  familia SPICE, y las pruebas comparan los resultados con los de [ngspice](https://ngspice.sourceforge.io/).
+- **El código.** Un proyecto de [PlatformIO](https://platformio.org/) se compila y el programa corre en un
+  microcontrolador emulado, dentro del circuito. Es el mismo código que va a la placa.
+- **La radio.** La señal sale de una antena, pierde fuerza con la distancia y las paredes, compite con el ruido y llega a
+  la otra.
+
+La idea era una mezcla de AutoCAD con Tinkercad y con simuladores en general, todo en un solo programa.
+
+## Lo que enseñó el banco de pruebas
+
+El circuito y el código tenían con qué compararse. Para la radio, la manera fue probar en el mundo real.
+
+En el banco, el receptor solo funcionaba bien cuando estaba conectado al USB del Mac. El motivo probable es que una
+antena de estas necesita un segundo conductor, unido a la tierra del circuito, para trabajar contra él. Sin querer, el
+cable USB cumplía ese papel. Con un cable de 17 cm en la tierra, un cuarto de la longitud de onda en 433 MHz, el
+receptor pasó a funcionar también con un cargador de móvil.
+
+El simulador no veía nada de esto, porque suponía una antena con una tierra ideal. Hoy calcula esa pérdida. Se puede
+comparar con las paredes que tanto me preocupaban:
+
+<Piece
+	alt="Un botón en la mesa y un receptor en el mostrador, con controles de distancia, pared, vidrio y cable de tierra que cambian el margen de la señal"
+	caption="Quita la pared y después devuelve el cable. Los valores fueron calculados por LS Labs, no medidos: sirven para comparar opciones, no para prometer alcance."
+>
+	<Link
+		lang="es"
+		labels={{
+			table: "mesa",
+			counter: "mostrador",
+			distance: "Distancia",
+			legend: "Lo que le quita fuerza a la señal",
+			brick: "Pared de ladrillo de 15 cm",
+			glass: "Vidrio de 6 mm",
+			bare: "Receptor sin el cable de 17 cm",
+			margin: "Quedan {n} dB de margen",
+		}}
+	/>
+</Piece>
+
+Por cada 3 dB perdidos, la potencia que llega cae más o menos a la mitad. Eso cuesta la pared. El cable que falta cuesta
+15 dB, lo que deja cerca de una treintava parte de la potencia. Según la cuenta del simulador, olvidar un trozo de cable
+sale más caro que cuatro paredes.[^1]
+
+[^1]: El cálculo usa los módulos STX882 y SRX882S, a 5 V, con las antenas a 0,8 m y 1,1 m del suelo. Las paredes siguen la
+    recomendación [UIT-R P.2040](https://www.itu.int/rec/R-REC-P.2040/), que para ladrillo solo vale a partir de 1 GHz;
+    en 433 MHz es una extrapolación. La pérdida sin el cable es una estimación y debe verse como el peor caso.
+
+Los botones también se estorban entre sí. En simulaciones con una pulsación por mesa, todas en instantes aleatorios
+dentro de un segundo y medio, un botón solo siempre fue escuchado. Con dos, llegó el 85% de las llamadas. Con cinco, solo
+el 26%.[^2]
+
+[^2]: Promedio de 10 simulaciones en campo abierto, con los botones a entre 3 y 9 metros del receptor. Es un caso malo a
+    propósito: en un restaurante, cinco mesas rara vez llaman en el mismo segundo y medio.
+
+## Lo que todavía no sabe
+
+Mueve la distancia y la pieza dirá que sobra señal a 60 metros. En el banco, el alcance era de unos 10 metros, inestable,
+y cambiaba con el ángulo de la antena. El modelo todavía es optimista, y falta medir mejor para corregirlo. Por eso LS
+Labs muestra, al lado de cada número, si vino del manual del componente, de la teoría o de una estimación.
+
+Tampoco hay visualización de la placa ni de los componentes en 3D. Todo está en el esquemático, en 2D, porque para mi caso
+el 3D no era tan relevante y llevaría bastante tiempo de desarrollo.
+
+## Hacia dónde va esto
+
+LS Labs nació como herramienta interna, para crecer según lo pidan mis proyectos. Wi-Fi y Bluetooth son candidatos.
+También conversa con agentes de IA: en vez de solo leer mi código, el agente puede ejecutar la simulación, ver dónde falló
+y sugerir otro componente.
+
+En el camino, vi que podría servirles a otras personas. Ya pensé en llevarlo a los laboratorios del IFAL, el instituto
+federal de Brasil donde hice el curso técnico en electroelectrónica, para que alumnos y profesores simulen en las clases.
+Esa idea sigue en el cajón, y puede que se quede ahí.

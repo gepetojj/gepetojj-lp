@@ -96,7 +96,10 @@ export function startThread(page: HTMLElement, calm: boolean) {
 		const [band] = find("band");
 		const [bandHead] = find("band-head");
 		const [stack] = find("stack");
-		const [oss] = find("oss");
+		// open source, and the posts under it once there are any
+		const columns = find("oss");
+		const oss = columns[0];
+		const last = columns[columns.length - 1];
 		const [s1, s2, s3] = shots;
 
 		if (width < WIDE) {
@@ -118,7 +121,7 @@ export function startThread(page: HTMLElement, calm: boolean) {
 				[right, band.b],
 				[right, stack.b],
 				[left, oss.y],
-				[left, oss.b],
+				[left, last.b],
 			];
 		}
 
@@ -152,7 +155,7 @@ export function startThread(page: HTMLElement, calm: boolean) {
 			[col(0.93), bandHead.y + 10],
 			[col(0.93), stack.b - 110],
 			[col(0.1), oss.y + 10],
-			[col(0.1), oss.b],
+			[col(0.1), last.b],
 		];
 	};
 

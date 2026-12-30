@@ -1,0 +1,42 @@
+---
+import type { Locale, Translations } from "../../i18n";
+import { getHtmlLang } from "../../i18n";
+import { formatDate, type ListedPost, postPath } from "../../lib/blog/select";
+
+interface Props {
+	items: ListedPost[];
+	locale: Locale;
+	t: Translations;
+	/** Heading level of each title. */
+	titleTag?: "h2" | "h3";
+}
+
+const { items, locale, t, titleTag: Title = "h2" } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		items.map(({ post, foreign }) => {
+			const lang = getHtmlLang(post.locale);
+			return (
+				<li class="post-row">
+					<Title class="post-row-title">
+						<a href={postPath(post)} lang={lang} hreflang={lang}>
+							{post.data.title}
+						</a>
+					</Title>
+					<p class="post-row-text" lang={lang}>
+						{post.data.description}
+					</p>
+					<p class="post-row-meta">
+						<time datetime={post.data.publishedAt.toISOString().slice(0, 10)}>
+							{formatDate(post.data.publishedAt, locale)}
+						</time>
+						{foreign && <span>{t.blog.inLanguage[post.locale]}</span>}
+						{post.data.draft && <span>{t.blog.draft}</span>}
+					</p>
+				</li>
+			);
+		})
+	}
+</ul>

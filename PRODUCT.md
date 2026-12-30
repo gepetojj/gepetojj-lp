@@ -42,6 +42,9 @@ Personal brand site for **João Nobre (gepetojj)**, CTO at Link Soluções. The 
 - Confident without hype; specific claims over generic superlatives
 - Personal (portrait, location, real projects) without casual influencer energy
 
+**The blog is the exception.** Posts are first person and looser, about whatever João finds interesting.
+Their voice is in [docs/blog.md](docs/blog.md).
+
 ## Anti-references
 
 **Do not resemble:**

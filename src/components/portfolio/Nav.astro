@@ -6,25 +6,46 @@ import {
 	type Locale,
 	type Translations,
 } from "../../i18n";
+import { blogPath } from "../../lib/blog/select";
+import type { Alternate } from "../../lib/seo";
 
 interface Props {
 	t: Translations;
 	locale: Locale;
+	/** On the portfolio itself, where the links are anchors. */
+	home?: boolean;
+	/** Languages this page exists in; the portfolio has them all. */
+	alternates?: Pick<Alternate, "locale" | "href">[];
+	showBlog: boolean;
 }
 
-const { t, locale } = Astro.props;
+const {
+	t,
+	locale,
+	home = false,
+	alternates = LOCALES.map((code) => ({
+		locale: code,
+		href: getRelativeLocaleUrl(code),
+	})),
+	showBlog,
+} = Astro.props;
 
-const navLinks = [
-	{ href: "#trabalho", label: t.nav.work },
-	{ href: "#sobre", label: t.nav.about },
-	{ href: "#skills", label: t.nav.stack },
-	{ href: "#opensource", label: t.nav.openSource },
-] as const;
+const base = home ? "" : getRelativeLocaleUrl(locale);
+
+const navLinks: { href: string; label: string; current?: boolean }[] = [
+	{ href: `${base}#trabalho`, label: t.nav.work },
+	{ href: `${base}#sobre`, label: t.nav.about },
+	{ href: `${base}#skills`, label: t.nav.stack },
+	{ href: `${base}#opensource`, label: t.nav.openSource },
+	...(showBlog
+		? [{ href: blogPath(locale), label: t.blog.nav, current: !home }]
+		: []),
+];
 ---
 
-<nav id="nav" class="nav on-field">
+<nav id="nav" class:list={["nav", { "on-field": home }]}>
 	<div class="container nav-inner">
-		<a href="#top" class="nav-brand" aria-label="gepetojj, João Nobre">
+		<a href={home ? "#top" : base} class="nav-brand" aria-label="gepetojj, João Nobre">
 			<svg class="nav-mark" viewBox="12 2 42 60" fill="none" aria-hidden="true">
 				<g stroke="currentColor" stroke-width="6">
 					<path d="M32 5V59"></path>
@@ -38,7 +59,7 @@ const navLinks = [
 		<div class="nav-links">
 			{
 				navLinks.map((link) => (
-					<a href={link.href} data-link>
+					<a href={link.href} data-link class:list={[{ active: link.current }]}>
 						{link.label}
 					</a>
 				))
@@ -48,9 +69,9 @@ const navLinks = [
 		<div class="nav-end">
 			<div class="locale-switcher" role="navigation" aria-label={t.nav.localeSwitcher}>
 				{
-					LOCALES.map((code) => (
+					alternates.map(({ locale: code, href }) => (
 						<a
-							href={getRelativeLocaleUrl(code)}
+							href={href}
 							class:list={["locale-link", { active: code === locale }]}
 							hreflang={code}
 							aria-current={code === locale ? "page" : undefined}
@@ -60,7 +81,7 @@ const navLinks = [
 					))
 				}
 			</div>
-			<a href="#contato" class="btn btn--quiet nav-cta">{t.nav.cta}</a>
+			<a href={`${base}#contato`} class="btn btn--quiet nav-cta">{t.nav.cta}</a>
 			<button
 				type="button"
 				class="nav-toggle"
@@ -79,7 +100,7 @@ const navLinks = [
 	<div class="container nav-drawer-inner">
 		<ul class="nav-drawer-list">
 			{
-				[...navLinks, { href: "#contato", label: t.nav.contact }].map((link, index) => (
+				[...navLinks, { href: `${base}#contato`, label: t.nav.contact }].map((link, index) => (
 					<li style={`--i: ${index}`}>
 						<a href={link.href} data-link class="nav-drawer-link">
 							{link.label}
@@ -92,9 +113,9 @@ const navLinks = [
 			<a href="mailto:oi@gepetojj.com" class="nav-drawer-email">oi@gepetojj.com</a>
 			<div class="locale-switcher" role="navigation" aria-label={t.nav.localeSwitcher}>
 				{
-					LOCALES.map((code) => (
+					alternates.map(({ locale: code, href }) => (
 						<a
-							href={getRelativeLocaleUrl(code)}
+							href={href}
 							class:list={["locale-link", { active: code === locale }]}
 							hreflang={code}
 							aria-current={code === locale ? "page" : undefined}

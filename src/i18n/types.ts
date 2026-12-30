@@ -1,3 +1,5 @@
+import type { Locale } from "./config";
+
 export interface WorkProject {
 	/** Omitted while the product has no confirmed public link. */
 	href?: string;
@@ -94,6 +96,21 @@ export interface Translations {
 		subtitle: string;
 		repos: readonly OpenSourceRepo[];
 		githubCta: string;
+	};
+	blog: {
+		nav: string;
+		title: string;
+		description: string;
+		latest: string;
+		all: string;
+		minutes: (n: number) => string;
+		updated: string;
+		/** "in Portuguese", for posts not written in the reader's language. */
+		inLanguage: Record<Locale, string>;
+		project: string;
+		related: string;
+		note: string;
+		draft: string;
 	};
 	contact: {
 		title: string;

@@ -293,6 +293,25 @@ const en: Translations = {
 		],
 		githubCta: "GitHub profile",
 	},
+	blog: {
+		nav: "Blog",
+		title: "Blog",
+		description:
+			"Posts by João Nobre on projects, artificial intelligence, electronics and anything else worth a closer look.",
+		latest: "From the blog",
+		all: "All posts",
+		minutes: (n) => `${n} min read`,
+		updated: "Updated",
+		inLanguage: {
+			"pt-br": "in Portuguese",
+			en: "in English",
+			es: "in Spanish",
+		},
+		project: "The project in this post",
+		related: "Other posts",
+		note: "Note",
+		draft: "Draft",
+	},
 	contact: {
 		title: "Let's talk.",
 		subtitle:

@@ -1,17 +1,21 @@
 ---
-import type { Translations } from "../../i18n";
+import type { Locale, Translations } from "../../i18n";
+import { blogPath } from "../../lib/blog/select";
 
 interface Props {
 	t: Translations;
+	locale: Locale;
+	showBlog: boolean;
 }
 
-const { t } = Astro.props;
+const { t, locale, showBlog } = Astro.props;
 
 const links = [
 	{ href: "#trabalho", label: t.nav.work },
 	{ href: "#sobre", label: t.nav.about },
 	{ href: "#skills", label: t.nav.stack },
 	{ href: "#opensource", label: t.nav.openSource },
+	...(showBlog ? [{ href: blogPath(locale), label: t.blog.nav }] : []),
 ];
 
 const elsewhere = [

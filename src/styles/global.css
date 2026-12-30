@@ -2,3 +2,4 @@
 @import "./tokens.css";
 @import "./base.css" layer(base);
 @import "./portfolio.css";
+@import "./blog.css";
