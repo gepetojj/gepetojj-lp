@@ -1,0 +1,16 @@
+---
+interface Props {
+	/** What the piece shows, for whoever cannot see it. */
+	alt: string;
+	/** What to notice in it. */
+	caption: string;
+	wide?: boolean;
+}
+
+const { alt, caption, wide = false } = Astro.props;
+---
+
+<figure class:list={["piece", { "piece--wide": wide }]} aria-label={alt}>
+	<div class="piece-stage"><slot /></div>
+	<figcaption>{caption}</figcaption>
+</figure>

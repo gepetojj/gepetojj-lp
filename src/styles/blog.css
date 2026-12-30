@@ -1,0 +1,413 @@
+/* The blog: one reading column on the portfolio's grid. Rules in docs/blog.md */
+
+.blog {
+	padding-top: calc(var(--nav-height) + var(--space-3xl));
+	padding-bottom: var(--section-gap);
+}
+
+.blog-head,
+.post,
+.post-end {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gap-columns);
+}
+
+/* the wide columns stay free on the left, as in Open source */
+.blog-head > *,
+.post-head,
+.prose,
+.post-end > * {
+	grid-column: 4 / -1;
+	min-width: 0;
+}
+
+.blog-head {
+	row-gap: var(--space-md);
+	margin-bottom: var(--space-3xl);
+}
+
+.blog-head h1 {
+	font-size: var(--text-poster);
+	line-height: 1;
+}
+
+/* the same column, outside the grid */
+.blog-column {
+	margin-left: calc(25% + var(--gap-columns) / 4);
+}
+
+/* ---------- list ---------- */
+
+.post-list {
+	border-top: 1px solid var(--color-rule);
+}
+
+.post-row {
+	position: relative;
+	display: grid;
+	gap: var(--space-sm);
+	padding-block: var(--space-xl);
+	border-bottom: 1px solid var(--color-rule);
+}
+
+.post-row-title {
+	max-width: 26ch;
+	font-size: var(--text-section);
+	line-height: 1.08;
+}
+
+.post-row-title a {
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-underline-offset: 0.14em;
+	transition: text-decoration-color var(--dur-short) var(--ease-out);
+}
+
+/* the title's link covers the row */
+.post-row-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.post-row:hover .post-row-title a {
+	text-decoration-color: var(--color-accent);
+}
+
+.post-row-text {
+	max-width: 60ch;
+}
+
+.post-row-meta,
+.post-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2xs) var(--space-lg);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+}
+
+/* ---------- post ---------- */
+
+.post-head {
+	display: grid;
+	gap: var(--space-lg);
+	margin-bottom: var(--space-2xl);
+}
+
+.post-head h1 {
+	max-width: 22ch;
+	font-size: var(--text-display-s);
+	line-height: 1.04;
+}
+
+.prose {
+	--measure: 68ch;
+	font-size: 1.125rem;
+	line-height: 1.65;
+}
+
+.prose > * {
+	max-width: var(--measure);
+}
+
+.prose > * + * {
+	margin-top: 1.25em;
+}
+
+.prose h2 {
+	margin-top: 2.4em;
+	font-size: var(--text-2xl);
+	line-height: 1.15;
+}
+
+.prose h3 {
+	margin-top: 2em;
+	font-size: var(--text-xl);
+}
+
+.prose a {
+	color: var(--color-ink);
+	text-decoration-line: underline;
+	text-decoration-color: var(--color-accent);
+	overflow-wrap: anywhere;
+}
+
+.prose a:hover {
+	text-decoration-thickness: 2px;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.4em;
+}
+
+.prose ul {
+	list-style: disc;
+}
+
+.prose ol {
+	list-style: decimal;
+}
+
+.prose li + li {
+	margin-top: 0.5em;
+}
+
+.prose li::marker {
+	color: var(--color-muted);
+}
+
+.prose blockquote {
+	margin-inline: 0;
+	padding-left: var(--space-xl);
+	color: var(--color-ink);
+	font-size: var(--text-lg);
+	line-height: 1.5;
+}
+
+.prose blockquote > * + * {
+	margin-top: 0.8em;
+}
+
+.prose hr {
+	width: var(--space-2xl);
+	margin-block: 3em;
+	border: 0;
+	border-top: 1px solid var(--color-muted);
+}
+
+.prose img {
+	border-radius: var(--radius-card);
+}
+
+.prose table {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: var(--text-md);
+}
+
+.prose :is(th, td) {
+	padding: var(--space-sm) var(--space-lg) var(--space-sm) 0;
+	border-bottom: 1px solid var(--color-rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+.prose th {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+
+.prose :not(pre) > code {
+	padding: 0.1em 0.35em;
+	border-radius: 5px;
+	background: var(--color-paper-3);
+	color: var(--color-ink);
+	overflow-wrap: anywhere;
+}
+
+.prose pre {
+	--astro-code-foreground: var(--color-ink);
+	--astro-code-background: var(--color-paper-sunk);
+	--astro-code-token-constant: oklch(80% 0.1 60);
+	--astro-code-token-string: oklch(82% 0.08 110);
+	--astro-code-token-comment: var(--color-muted);
+	--astro-code-token-keyword: var(--color-accent-hi);
+	--astro-code-token-parameter: var(--color-ink-2);
+	--astro-code-token-function: oklch(86% 0.07 80);
+	--astro-code-token-string-expression: oklch(82% 0.08 110);
+	--astro-code-token-punctuation: var(--color-ink-2);
+	--astro-code-token-link: var(--color-ink);
+	max-width: 100%;
+	margin-block: 1.75em 0;
+	padding: var(--space-lg);
+	overflow-x: auto;
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+/* ---------- piece and note ---------- */
+
+.prose .piece {
+	margin-block: 2.5em;
+}
+
+.prose .piece--wide {
+	max-width: 1040px;
+}
+
+.piece-stage {
+	padding: var(--space-lg);
+	overflow: hidden;
+	border-radius: var(--radius-card);
+	background: var(--color-paper-2);
+	font-size: var(--text-md);
+	line-height: 1.5;
+}
+
+.piece figcaption {
+	max-width: 60ch;
+	margin-top: var(--space-sm);
+	color: var(--color-muted);
+	font-size: var(--text-sm);
+	line-height: 1.5;
+}
+
+/* shared by the pieces: a labelled slider with its value */
+.piece-control {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 0 var(--space-md);
+	margin-top: var(--space-md);
+	color: var(--color-ink);
+}
+
+.piece-control output {
+	font-variant-numeric: tabular-nums;
+}
+
+.piece-control input[type="range"] {
+	grid-column: 1 / -1;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	accent-color: var(--color-accent);
+	cursor: pointer;
+}
+
+/* a control does nothing without script; the drawing already shows its state */
+html:not(.js) .piece-control {
+	display: none;
+}
+
+.prose :is(.note, blockquote) {
+	margin-block: 1.75em;
+}
+
+.note {
+	padding: var(--space-lg);
+	border: 1px solid var(--color-rule);
+	border-radius: var(--radius-card);
+	font-size: var(--text-md);
+}
+
+.note > * + * {
+	margin-top: 0.75em;
+}
+
+.note-label {
+	color: var(--color-ink);
+	font-weight: 500;
+}
+
+.prose .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.prose .footnotes {
+	margin-top: 4em;
+	padding-top: var(--space-lg);
+	border-top: 1px solid var(--color-rule);
+	font-size: var(--text-md);
+}
+
+/* ---------- end of the post ---------- */
+
+.post-end {
+	row-gap: var(--space-2xl);
+	margin-top: var(--section-gap-s);
+}
+
+.post-end h2 {
+	margin-bottom: var(--space-md);
+	font-size: var(--text-xl);
+}
+
+.post-end .post-row {
+	padding-block: var(--space-lg);
+}
+
+.post-end .post-row-title {
+	font-size: var(--text-xl);
+}
+
+.post-end-project {
+	color: var(--color-ink);
+	font-size: var(--text-section);
+	line-height: 1.2;
+}
+
+.post-end-project a {
+	text-decoration-line: underline;
+	text-underline-offset: 0.14em;
+	text-decoration-color: var(--color-accent);
+}
+
+.post-end > .text-link {
+	justify-self: start;
+}
+
+.blog-footer {
+	padding-top: var(--space-2xl);
+	background: var(--color-paper-sunk);
+}
+
+.blog-footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-lg) var(--space-2xl);
+}
+
+.signature {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-md);
+	min-height: 44px;
+	color: var(--color-ink);
+	text-decoration: none;
+}
+
+.signature circle {
+	fill: var(--color-accent);
+}
+
+@media (max-width: 60rem) {
+	.blog {
+		padding-top: calc(var(--nav-height) + var(--space-2xl));
+	}
+
+	.blog-head > *,
+	.post-head,
+	.prose,
+	.post-end > * {
+		grid-column: 1 / -1;
+	}
+
+	.blog-column {
+		margin-left: 0;
+	}
+}
+
+@media (max-width: 40rem) {
+	.piece-stage,
+	.prose pre {
+		padding: var(--space-md);
+	}
+
+	.prose blockquote {
+		padding-left: var(--space-lg);
+	}
+}

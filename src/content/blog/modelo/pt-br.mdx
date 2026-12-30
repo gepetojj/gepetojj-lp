@@ -1,10 +1,52 @@
 ---
-title: Modelo de post, para copiar
+title: Modelo de post, para copiar e trocar por uma história que só você pode contar no blog
 description: Mostra tudo o que um post pode ter. Fica sempre em rascunho e nunca vai ao ar.
 slug: modelo
 publishedAt: 2026-12-30
 original: true
 draft: true
+project: LS Labs
 ---
 
-Comece pelo que aconteceu com você.
+import Demo from "./Demo.astro";
+
+Comece pelo que aconteceu com você, em duas ou três frases. O guia completo está em
+[docs/blog.md](https://github.com/gepetojj/gepetojj-lp/blob/main/docs/blog.md).
+
+O que faltar saber fica marcado assim: [confirmar: em que mês foi?]. O site se recusa a publicar um
+post com essa marca.
+
+## A peça interativa
+
+Cada peça mostra uma ideia que se entende melhor mexendo. Esta abre e fecha o laço da marca.
+
+<Piece
+	alt="O laço da marca, com um controle que muda a largura das duas voltas"
+	caption="Em 0%, as voltas somem e sobra a haste. A peça já faz sentido parada, antes de qualquer toque."
+>
+	<Demo label="Largura das voltas" />
+</Piece>
+
+## O resto do texto
+
+Listas, quando a ordem ou a comparação importam:
+
+- um item curto;
+- outro item, com `código` no meio.
+
+> Uma citação, como o pedido exato que você fez a um agente.
+
+<Note label="Um desvio">
+	Um detalhe que interessa a alguns leitores e que os outros podem pular.
+</Note>
+
+Código, com o idioma indicado:
+
+```ts
+// uma linha longa rola dentro do bloco, sem empurrar a página para o lado nem quebrar o que o leitor vai copiar, mesmo em um celular de 360 pixels de largura
+export const folga = (volta: number): number => Math.max(0, volta - 1);
+```
+
+Uma nota de rodapé[^1] guarda a fonte de um número.
+
+[^1]: De onde o número saiu, com link quando houver.

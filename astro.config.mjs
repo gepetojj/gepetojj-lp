@@ -18,6 +18,16 @@ export default defineConfig({
 		},
 	},
 
+	markdown: {
+		// colours in src/styles/blog.css, from the tokens
+		shikiConfig: { theme: "css-variables" },
+		// one label for the three languages; only screen readers get it
+		remarkRehype: {
+			footnoteLabel: "Notas / Notes",
+			footnoteBackLabel: "Voltar / Back",
+		},
+	},
+
 	vite: {
 		plugins: [tailwindcss()],
 	},

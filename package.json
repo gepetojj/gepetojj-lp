@@ -12,6 +12,7 @@
 		"preview": "astro preview",
 		"astro": "astro",
 		"test": "node --test \"src/**/*.test.ts\"",
+		"test:site": "BLOG_DRAFTS=1 astro build && node --test tests/site.test.ts",
 		"check": "astro check",
 		"lint": "biome check --fix",
 		"commit": "git cz"
