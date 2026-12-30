@@ -108,18 +108,28 @@ A página só vai ao ar quando tudo isto for verdade:
 maiúsculas acima dos títulos, janela de navegador desenhada, brilho sem motivo, número inventado,
 depoimento sem nome.
 
-## Referência
+## Referências
 
-Por enquanto, a única referência deste padrão é [gepetojj.com](https://gepetojj.com).
+| Página | A linha | Começa | Termina |
+|-|-|-|-|
+| [gepetojj.com](https://gepetojj.com) | O laço: o traço da marca | Laçando o retrato | Desenhando o J e o P |
+| [LS Labs](https://lslabs.gepetojj.com) | O aperto: um sinal de rádio | No botão que o visitante aperta | Acendendo o LED, que vira a última seção |
 
-As páginas de projeto que já estão no ar, como a do LS Labs, são anteriores a este guia e ainda vão ser
-refeitas. Não copie nada delas. Quando uma página for refeita e passar na barra de qualidade, registre-a
-aqui com a linha que ela usa.
+O que aprender com o LS Labs, sem copiar o desenho:
+
+- **A linha usa dados reais.** Os pulsos saíram do próprio simulador, e a página diz isso.
+- **A linha muda com o assunto.** Ela é fio, vira pulso, acaba na antena e volta do ruído no receptor.
+- **O visitante participa.** O botão dispara o sinal e o traço pode ser medido. Quem só rola também vê tudo.
+
+Falta testar o LS Labs em celular físico e no Safari.
+
+Páginas de projeto anteriores a este guia não servem de modelo. Quando uma nova passar na barra de
+qualidade, acrescente uma linha à tabela.
 
 ## Pedido pronto para um agente
 
-> Leia `docs/ecossistema.md` e `src/styles/tokens.css` do repositório gepetojj-lp. A referência é
-> gepetojj.com; não use outras páginas de projeto como modelo. Vou criar a página de
+> Leia `docs/ecossistema.md` e `src/styles/tokens.css` do repositório gepetojj-lp. Veja as páginas da
+> seção Referências pelo método, sem repetir a linha nem a composição delas. Vou criar a página de
 > **[projeto]**, que pega **[entrada]** e transforma em **[resultado]**, para **[público]**. A ação
 > principal é **[ação]**. Antes de escrever código, proponha três linhas diferentes que só fariam
 > sentido neste projeto, dizendo onde cada uma começa, como acompanha a leitura e em que termina. Depois
