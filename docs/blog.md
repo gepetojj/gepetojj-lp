@@ -26,11 +26,16 @@ Levei [confirmar: quanto tempo?] para achar o erro.
 Um post com `[confirmar:` não pode ser publicado: o build falha. Não troque a marca por algo vago
 ("algum tempo") para passar.
 
-Fato técnico ou de terceiros tem fonte com link. O que você mediu na peça ou no código, diga como mediu.
+Fato específico, número ou afirmação de terceiros tem fonte com link. O que você mediu na peça ou no código,
+diga como mediu.
+
+Se uma explicação técnica é sua, e não dele, escreva sem primeira pessoa e ponha na lista do que ele precisa
+conferir. "Achei", "percebi" e "decidi" só valem para o que ele contou.
 
 ## A conversa
 
-Comece pelo que ele mandou: áudio, notas, rascunho, commits. Leia tudo e pergunte só o que falta, de duas a
+Comece pelo que ele mandou: áudio, notas, rascunho, commits. Se o post fala de um projeto, leia também o README
+e o código dele, e diga ao João o que veio dali. Leia tudo e pergunte só o que falta, de duas a
 quatro perguntas por vez. As que mais rendem:
 
 - O que te incomodou a ponto de começar isso?
@@ -41,7 +46,7 @@ quatro perguntas por vez. As que mais rendem:
 - Para quem você contaria isso, e o que essa pessoa já sabe?
 
 Sem ter com quem falar, escreva só o que as notas sustentam, com `[confirmar: ...]` nas lacunas, e entregue a
-lista de perguntas.
+lista de perguntas: no PR ou, sem PR, na sua resposta.
 
 ## A voz
 
@@ -51,7 +56,7 @@ foco em resultado de negócio, e aqui o assunto pode ser só interessante.
 - Guarde as frases dele que têm graça, mesmo imperfeitas. Corrija gramática, não personalidade.
 - Comece pelo acontecimento. Em três frases o leitor sabe o que foi feito e por que se importar.
 - Mostre o erro e o viés: "prefiro a minha, mas fui eu que fiz".
-- Termine no que sobrou de útil. Sem moral, sem resumo.
+- Termine no que sobrou de útil. Não acrescente moral nem resumo; uma opinião dele para fechar pode ficar.
 - De 800 a 1.500 palavras, em geral. Menos, se a ideia couber em menos.
 
 **Corte ao reler,** porque soa a IA: "não é só X, é Y"; trincas de adjetivos; pergunta retórica respondida na
@@ -65,12 +70,16 @@ Todo post publicado tem pelo menos uma. Para achar a sua, complete: *"o leitor s
 ___"*. Se ela servisse a outro post sem mudar nada, é enfeite.
 
 Costuma funcionar: um parâmetro que muda um resultado, um antes e depois, uma simulação pequena, os dados
-reais para explorar. Vídeo e imagem ajudam, mas não contam como peça.
+reais para explorar. Vídeo e imagem ajudam, mas não contam como peça. Se ela depende de algo ainda não
+confirmado, faça mesmo assim, diga na legenda que é simulação e avise o João.
 
 Ela mora na pasta do post, como `.astro`, com um custom element (veja `src/content/blog/modelo/Demo.astro`).
 Vai dentro de `<Piece alt="..." caption="...">`, onde `alt` diz o que ela mostra e `caption`, o que notar.
-Os textos chegam por props, para servir a todos os idiomas. Para um controle deslizante, use a classe
-`piece-control`.
+Os dois são texto entre aspas, nunca `{...}`, porque também formam a versão em Markdown. Os rótulos chegam
+por props, para servir a todos os idiomas. Para um controle deslizante, use a classe `piece-control`.
+
+Dê ao custom element um nome só deste post: `blog-knot` é do modelo. Se houver conta, ponha-a num `.ts` ao
+lado e use a mesma no servidor e no script. O Playwright já está no projeto para conferir a lista abaixo.
 
 - [ ] Parada e sem JavaScript, ela já diz alguma coisa.
 - [ ] Funciona com o teclado e com o dedo, em 360 px de largura.
@@ -107,7 +116,7 @@ faltar; a lista mostra o original e avisa o idioma.
    | `title` | até 90 caracteres |
    | `description` | de 50 a 160 caracteres |
    | `slug` | minúsculas, números e hífens |
-   | `publishedAt` | `AAAA-MM-DD`, o dia do merge |
+   | `publishedAt` | `AAAA-MM-DD`; a data de hoje no rascunho, acertada no merge |
    | `updatedAt` | opcional, quando o conteúdo mudar |
    | `original` | `true` em exatamente um idioma |
    | `draft` | `true` até o ok do João |
@@ -115,7 +124,8 @@ faltar; a lista mostra o original e avisa o idioma.
 
 3. Escreva, crie a peça e veja com `pnpm dev`. `<Piece>` e `<Note label="...">` já estão disponíveis; só a sua
    peça precisa de `import`.
-4. Confira: `pnpm test`, `pnpm check`, `pnpm lint` e `pnpm test:site`.
+4. Confira: `pnpm test`, `pnpm check`, `pnpm lint` e `pnpm test:site`. Este último gera o site com o seu
+   post, mas só examina o modelo: abra a sua página também. Os 7 avisos do `lint` em `portfolio.css` são antigos.
 5. Abra um PR só com o post. No texto, ponha o link da prévia da Vercel, as perguntas em aberto e a lista de
    tudo o que o João precisa conferir: números, datas, opiniões e frases que você reescreveu muito.
 6. Ajuste até ele aprovar, resolva os `[confirmar: ...]` com as respostas dele e traduza.
