@@ -55,6 +55,9 @@ foco em resultado de negócio, e aqui o assunto pode ser só interessante.
 
 - Guarde as frases dele que têm graça, mesmo imperfeitas. Corrija gramática, não personalidade.
 - Comece pelo acontecimento. Em três frases o leitor sabe o que foi feito e por que se importar.
+- Escreva como ele fala: frases que se desenvolvem com vírgula, "porque", "então" e "mas", com o motivo junto do
+  fato. Nada de frase curta de efeito, uma depois da outra ou fechando parágrafo, e poucos dois-pontos. O post do LS Labs
+  (`src/content/blog/lslabs/pt-br.mdx`) é a referência de tom.
 - Mostre o erro e o viés: "prefiro a minha, mas fui eu que fiz".
 - Termine no que sobrou de útil. Não acrescente moral nem resumo; uma opinião dele para fechar pode ficar.
 - De 800 a 1.500 palavras, em geral. Menos, se a ideia couber em menos.

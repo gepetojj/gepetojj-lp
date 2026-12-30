@@ -10,57 +10,62 @@ project: LS Labs
 
 import Link from "./Link.astro";
 
-Eu estava desenvolvendo um chamador de mesas para restaurantes. Cada mesa tem um botão, e no balcão fica um
-receptor que mostra qual mesa chamou. O garçom vai até lá sem o cliente ter que balançar a mão, chamar em voz
-alta ou sair atrás de alguém.
+Teve um momento em que eu estava desenvolvendo um chamador de mesas para restaurantes. O conceito era ter vários
+emissores, um em cada mesa com o seu botão, e um receptor geral no balcão mostrando qual mesa está chamando, para o
+restaurante poder mandar um garçom até lá sem que o cliente tivesse que ficar balançando a mão, chamando em voz alta ou
+indo atrás de alguém.
 
-Parece simples, mas um aparelho desses tem três partes que podem dar errado: a elétrica, que é a conexão dos
-componentes; o código que roda no chip; e a comunicação sem fio, um rádio de 433 MHz do qual o sistema depende
-totalmente. Eu tinha simuladores para a parte elétrica e simuladores para o código. O que eu queria era ver tudo
-funcionando ao mesmo tempo, e não conhecia nada que fizesse isso.
+Durante o desenvolvimento eu precisava testar partes bem diferentes desse sistema, como a parte elétrica, que é a conexão
+dos componentes, a parte de código e também a comunicação sem fio, porque tudo ali dependia totalmente de um rádio de
+433 MHz. Eu tinha simuladores que davam conta da parte elétrica e outros que davam conta do código, mas o que eu queria
+era testar toda essa conjuntura ao mesmo tempo, com o circuito funcionando junto com o código e junto com a emissão dos
+dados, e não conhecia nenhum que fizesse isso.
 
-Pesquisei brevemente e não achei. Então fiz o meu, o
-[LS Labs](https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=blog).
+Pesquisei brevemente, não encontrei uma solução e, como eu já tinha vontade de desenvolver um aplicativo nativo para
+macOS, acabei juntando as duas coisas e construindo o [LS Labs](https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=blog).
 
-## As perguntas do restaurante
+## O que eu precisava descobrir
 
-As minhas dúvidas não eram só sobre a placa. Eram sobre o lugar onde ela ia ficar:
+Além de saber se o circuito funcionava, eu precisava simular as condições adversas do lugar onde ele ia ficar, como a
+distância e os obstáculos no ambiente, para ver como isso afetaria o sinal e se chegaria a atrapalhar o sistema. Eu
+queria saber, por exemplo, se conseguiria atender um restaurante que tem uma área interna e uma externa, em que a parte
+de fora fica mais longe e ainda tem paredes e vidros no meio, e também como vários desses emissores poderiam interferir
+uns com os outros.
 
-- Dá para atender um restaurante com área interna e externa, com a parte de fora mais longe e paredes e vidros
-  no meio?
-- O que acontece com o sinal quando a distância aumenta?
-- Vários botões no mesmo salão atrapalham uns aos outros?
+Daria para descobrir tudo isso construindo e testando no mundo real, mas aí entra o custo de montar e soldar cada
+versão, além do risco de cometer algum erro no caminho e perder um componente. Com um simulador eu economizaria esse
+tempo e ainda teria uma ferramenta que eu pudesse refinar especificamente para as minhas necessidades, colocando mais
+coisas nela à medida que novos projetos elétricos fossem aparecendo.
 
-Dava para descobrir montando tudo. Só que isso custa dinheiro e tempo, e sempre existe a chance de soldar alguma
-coisa errada e perder um componente.
+## Como ele foi feito
 
-## Por que um aplicativo de Mac
+Eu já tinha experiência com aplicativos multiplataforma em Electron, mas nunca tinha desenvolvido nada nativo, muito
+menos para macOS, então foi uma boa oportunidade para aprender. Usei SwiftUI para construir o aplicativo e toda a parte
+visual, e Rust no motor de simulação, para ser mais rápido.
 
-Eu já tinha feito aplicativos multiplataforma com Electron, mas nunca um nativo, muito menos para macOS. Já
-queria aprender, e essa foi a oportunidade.
+O programa tem três frentes principais, que rodam juntas na mesma simulação.
 
-A interface é em SwiftUI. O motor é em Rust, para ser rápido, e simula três coisas na mesma linha do tempo:
+- **A parte elétrica**, que já é algo mais estabelecido, porque o motor usa os mesmos métodos dos simuladores da família
+  SPICE e os resultados são comparados nos testes com os do [ngspice](https://ngspice.sourceforge.io/).
+- **A parte de código**, em que um projeto do [PlatformIO](https://platformio.org/) é compilado e roda em um
+  microcontrolador emulado dentro do circuito, de forma que o código simulado é o mesmo que vai para a placa.
+- **A parte sem fio**, em que o sinal sai de uma antena, vai perdendo força com a distância e com as paredes e chega na
+  outra já misturado com o ruído do ambiente.
 
-- **O circuito.** Aqui o caminho já estava bem estabelecido: o motor usa os métodos clássicos dos simuladores da
-  família SPICE, e os testes comparam os resultados com os do [ngspice](https://ngspice.sourceforge.io/).
-- **O código.** Um projeto do [PlatformIO](https://platformio.org/) é compilado e o programa roda num
-  microcontrolador emulado, dentro do circuito. É o mesmo código que vai para a placa.
-- **O rádio.** O sinal sai de uma antena, perde força com a distância e com as paredes, disputa com o ruído e
-  chega na outra.
+A ideia, em geral, era ter uma mistura de AutoCAD, de Tinkercad e de simuladores, tudo em um programa só.
 
-Era para ser uma mistura de AutoCAD com Tinkercad e com simuladores em geral, tudo num programa só.
+## O fio de 17 cm
 
-## O que a bancada ensinou
+A parte sem fio era a que eu menos tinha como comparar com algo pronto, então fiz alguns testes no mundo real para ver
+como ela se comportava, e foi na bancada que apareceu um problema que o simulador não mostrava, já que o receptor só funcionava
+bem quando estava ligado no USB do Mac. O motivo mais provável é que esse tipo de antena precisa de um segundo condutor
+ligado ao terra do circuito para funcionar direito, e o cabo USB estava fazendo esse papel sem que ninguém tivesse
+planejado. Colocando um fio de 17 cm no terra, que é mais ou menos um quarto do comprimento de onda em 433 MHz, o
+receptor passou a funcionar também em um carregador de celular.
 
-Circuito e código tinham com o que ser comparados. Para o rádio, o jeito foi testar no mundo real.
-
-Na bancada, o receptor só funcionava bem quando estava ligado no USB do Mac. O motivo
-provável é que uma antena dessas precisa de um segundo condutor, ligado ao terra do circuito, para trabalhar
-contra ele. Sem querer, o cabo USB fazia esse papel. Com um fio de 17 cm no terra, um quarto do comprimento de
-onda em 433 MHz, o receptor passou a funcionar também num carregador de celular.
-
-O simulador não via nada disso, porque supunha uma antena com um terra ideal. Hoje ele calcula essa perda. Dá para
-comparar com as paredes que tanto me preocupavam:
+O simulador não via isso porque considerava que a antena tinha um terra ideal, e depois desse teste ele passou a
+calcular também essa perda. Na peça abaixo dá para comparar o efeito desse fio com o das paredes e do vidro, que eram os
+obstáculos que me preocupavam no começo.
 
 <Piece
 	alt="Um botão na mesa e um receptor no balcão, com controles de distância, parede, vidro e fio de terra que mudam a folga do sinal"
@@ -81,37 +86,38 @@ comparar com as paredes que tanto me preocupavam:
 	/>
 </Piece>
 
-A cada 3 dB perdidos, a potência que chega cai mais ou menos pela metade. A parede custa isso. O fio que falta
-custa 15 dB, o que deixa cerca de um trinta avos da potência. Pela conta do simulador, esquecer um pedaço de fio
-sai mais caro que quatro paredes.[^1]
+Como a potência que chega ao receptor cai mais ou menos pela metade a cada 3 dB perdidos, uma parede de tijolo já leva
+metade do sinal, mas a falta do fio custa uns 15 dB e deixa passar só cerca de um trinta avos dele, o que, pela conta do
+simulador, é pior do que ter quatro paredes no caminho.[^1]
 
-[^1]: O cálculo usa os módulos STX882 e SRX882S, a 5 V, com as antenas a 0,8 m e 1,1 m do chão. As paredes seguem
-    a recomendação [ITU-R P.2040](https://www.itu.int/rec/R-REC-P.2040/), que para tijolo só vale a partir de
-    1 GHz; em 433 MHz é uma extrapolação. A perda sem o fio é uma estimativa e deve ser vista como o pior caso.
+[^1]: O cálculo usa os módulos STX882 e SRX882S, a 5 V, com as antenas a 0,8 m e 1,1 m do chão. As paredes seguem a
+    recomendação [ITU-R P.2040](https://www.itu.int/rec/R-REC-P.2040/), que para tijolo só vale a partir de 1 GHz, então
+    em 433 MHz é uma extrapolação. A perda sem o fio é uma estimativa e deve ser vista como o pior caso.
 
-Os botões também atrapalham uns aos outros. Em simulações com um aperto por mesa, todos em instantes aleatórios
-dentro de um segundo e meio, um botão sozinho sempre foi ouvido. Com dois, chegaram 85% das chamadas. Com cinco,
-só 26%.[^2]
+Sobre vários botões interferindo uns com os outros, a simulação mostrou que isso acontece mesmo. Colocando um aperto por
+mesa em momentos aleatórios dentro de um segundo e meio, um botão sozinho sempre era recebido, mas com dois a entrega
+caía para 85% das chamadas e com cinco chegava a só 26%, embora seja difícil que cinco mesas de um restaurante chamem o
+garçom praticamente no mesmo instante.[^2]
 
-[^2]: Média de 10 simulações em campo aberto, com os botões de 3 a 9 metros do receptor. É um caso ruim de propósito: num
-    restaurante, cinco mesas raramente chamam no mesmo segundo e meio.
+[^2]: Média de 10 simulações em campo aberto, com os botões de 3 a 9 metros do receptor.
 
-## O que ele ainda não sabe
+## O que ele ainda não faz
 
-Mexa na distância e a peça vai dizer que sobra sinal a 60 metros. Na bancada, o alcance era de uns 10 metros,
-instável, e mudava com o ângulo da antena. O modelo ainda é otimista, e falta medir melhor para corrigir isso. É
-por esse motivo que o LS Labs mostra, ao lado de cada número, se ele veio do manual do componente, da teoria ou de
-uma estimativa.
+Se você aumentar a distância na peça, vai ver que o simulador ainda prevê sinal sobrando a 60 metros, enquanto na bancada
+o alcance ficou em uns 10 metros, meio instável e dependendo do ângulo da antena. Ou seja, o modelo ainda é otimista
+demais e precisa de mais medições reais para ser corrigido, e por enquanto ele serve mais para comparar alternativas do
+que para dizer até onde o sinal vai chegar. Por causa disso, o LS Labs mostra ao lado de cada valor se ele veio do
+datasheet, da teoria ou de uma estimativa.
 
-Também não existe visualização da placa nem dos componentes em 3D. É tudo no esquemático, em 2D, porque para o meu
-caso o 3D não era tão relevante e tomaria bastante tempo de desenvolvimento.
+Ele também não tem visualização em 3D da placa nem dos componentes, é só o esquemático em 2D, porque isso não era tão
+relevante para o meu caso no momento e adicionaria bastante tempo de desenvolvimento, mas talvez seja uma ideia para o
+futuro, assim como simular conexões Wi-Fi e Bluetooth.
 
-## Para onde isso vai
+Uma parte que já existe é a integração com agentes de IA, porque o agente consegue rodar as
+simulações, encontrar um erro no código ou sugerir outro componente olhando para o conjunto completo, e não só para um
+pedaço do projeto.
 
-O LS Labs nasceu como ferramenta interna, para crescer conforme os meus projetos pedirem. Wi-Fi e Bluetooth são
-candidatos. Ele também conversa com agentes de IA: em vez de só ler o meu código, o agente pode rodar a simulação,
-ver onde deu errado e sugerir outro componente.
-
-No caminho, vi que ele poderia servir para outras pessoas. Já pensei em levar para os laboratórios do IFAL, onde
-fiz o curso técnico em eletroeletrônica, para alunos e professores simularem nas aulas. Essa ideia ainda está na
-gaveta, e pode ser que fique lá.
+No começo era para ser só uma ferramenta interna, mas fui vendo que ela também poderia ser útil para outras pessoas. Eu
+sou formado em eletroeletrônica pelo IFAL, no curso técnico, e cheguei a pensar em uma parceria para levar o LS Labs para
+os laboratórios de lá, para alunos e professores usarem em aulas mais interativas, mas por enquanto essa ideia continua
+na gaveta e pode ser que eu volte nela mais para a frente ou não.
