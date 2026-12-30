@@ -231,10 +231,6 @@ const es: Translations = {
 				href: "https://scfinance.linksolucoesbr.com/?utm_source=gepetojj.com&utm_medium=referral",
 			},
 			{
-				name: "Capi Legal",
-				href: "https://capi.legal/?utm_source=gepetojj.com&utm_medium=referral",
-			},
-			{
 				name: "RifaSimples",
 				href: "https://rifasimples.com.br/?utm_source=gepetojj.com&utm_medium=referral",
 			},
