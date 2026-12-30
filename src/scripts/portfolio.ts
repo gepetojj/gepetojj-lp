@@ -1,3 +1,5 @@
+import { startThread } from "./thread";
+
 const root = document.documentElement;
 root.classList.add("js");
 
@@ -33,12 +35,18 @@ window.matchMedia("(min-width: 60.0625rem)").addEventListener("change", (e) => {
 	if (e.matches) setMenu(false);
 });
 
+const hero = document.querySelector<HTMLElement>(".hero");
+
 let ticking = false;
 const onScroll = () => {
 	if (ticking) return;
 	ticking = true;
 	requestAnimationFrame(() => {
 		nav?.classList.toggle("scrolled", window.scrollY > 24);
+		nav?.classList.toggle(
+			"on-field",
+			!!hero && hero.getBoundingClientRect().bottom > nav.offsetHeight,
+		);
 		ticking = false;
 	});
 };
@@ -204,3 +212,8 @@ if (waterFigure && !reduceMotion.matches) {
 			// the dither <img> stays; nothing to undo
 		});
 }
+
+/* ---------- signature: the laço, one line down the page ---------- */
+
+const page = document.querySelector<HTMLElement>(".page");
+if (page) startThread(page, reduceMotion.matches);

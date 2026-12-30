@@ -3,6 +3,37 @@
   "mode": "redesign",
   "depth": "full",
   "scope": "page",
+  "shape": "Split Studio, woven",
+  "theme": "brand",
+  "axes": "dark/grotesk-sans/warm",
+  "hero": "Poster",
+  "nav": "edge-aligned",
+  "footer": "statement, tied mark",
+  "imagery": "screenshots 3 + index, one-ink portrait",
+  "photos": [],
+  "entry": "settle",
+  "fingerprint": "poster-weave-index-statement-band-table-rows-mark",
+  "sections": [
+   "hero",
+   "weave",
+   "index",
+   "statement+figures",
+   "band grid",
+   "table",
+   "rows",
+   "closing mark"
+  ],
+  "signature": "the laço: the mark's stroke drawn down the page by the scroll",
+  "waived": [
+   "23"
+  ],
+  "prompt": "CTO portfolio, artistic, unique, premium, motion",
+  "date": "2026-12-29"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
   "shape": "Portfolio Grid, index-led",
   "theme": "brand",
   "axes": "dark/grotesk-sans/warm",

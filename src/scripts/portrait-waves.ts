@@ -4,10 +4,11 @@
  * After the idea behind React Bits' PatternWaves: a wave
  * equation runs on a small float texture, the pointer pushes the surface,
  * and a halftone of dots is drawn from that surface. Here the dots are
- * sampled from the portrait itself: their size comes from the photo's
- * brightness, the water displaces and lights them, the crests turn them
- * ember and wherever the water has passed the photo shows in colour for a
- * moment before it dries back to ink.
+ * sampled from the portrait itself, printed in one ink on the ember field:
+ * their size comes from the photo's shadows and the water displaces them.
+ * Around the pointer the photograph opens in colour through the same screen
+ * of dots, stays while the pointer rests, and closes back to ink behind it.
+ * The figure is opaque, so the name and the thread pass behind it.
  *
  * Progressive: the pre-rendered dither <img> stays in the page and is the
  * LCP. This only takes over (figure.is-gl) after the first frame, and never
@@ -17,10 +18,10 @@ import { Mesh, Program, Renderer, RenderTarget, Texture, Triangle } from "ogl";
 
 const CELL = 4; // CSS px between dots, and between water samples
 const STEPS_PER_SECOND = 60;
-const DAMPING = 0.98; // how long a ripple keeps travelling
-const DRY = 0.982; // how fast the colour fades behind the water
-const WET_GAIN = 2.6;
-const IDLE_DROP_MS = 3200; // a resting pointer keeps dropping a wave
+const DAMPING = 0.972; // how long a ripple keeps travelling
+const DRY = 0.984; // how fast the colour closes behind the pointer
+const OPEN = 0.14; // how fast it opens under it
+const FOLLOW = 14; // how closely the opening trails the pointer
 
 const vertex = /* glsl */ `#version 300 es
 in vec2 position;
@@ -38,7 +39,9 @@ uniform float uRadius;
 uniform float uImpulse;
 uniform float uDamping;
 uniform float uDry;
-uniform float uWetGain;
+uniform float uReveal;
+uniform float uRevealRadius;
+uniform float uOpen;
 out vec4 fragColor;
 
 void main() {
@@ -53,10 +56,12 @@ void main() {
   vec2 p = uv * uSize;
   vec2 seg = uTo - uFrom;
   float along = clamp(dot(p - uFrom, seg) / max(dot(seg, seg), 1e-4), 0.0, 1.0);
-  float d = length(p - uFrom - seg * along) / uRadius;
+  float away = length(p - uFrom - seg * along);
+  float d = away / uRadius;
   next -= uImpulse * exp(-d * d * 2.0);
 
-  float wet = max(s.b * uDry, min(abs(next) * uWetGain, 1.0));
+  float lens = uReveal * (1.0 - smoothstep(0.35, 1.0, away / uRevealRadius));
+  float wet = max(s.b * uDry, mix(s.b, lens, uOpen));
   fragColor = vec4(next, s.r, wet, 1.0);
 }
 `;
@@ -70,13 +75,19 @@ uniform float uPitch;
 uniform vec2 uWaterTexel;
 uniform float uTime;
 uniform vec3 uInk;
-uniform vec3 uEmber;
+uniform vec3 uCrest;
+uniform vec3 uGround;
 out vec4 fragColor;
 
 void main() {
   vec2 frag = gl_FragCoord.xy;
   vec2 cell = floor(frag / uPitch);
+  vec2 here = frag / uRes;
+  vec4 under = texture(tPhoto, here);
+  float body = smoothstep(0.4, 0.7, under.a);
+  if (body <= 0.0) { fragColor = vec4(0.0); return; }
   vec4 best = vec4(0.0);
+  float open = 0.0;
   vec3 lightDir = normalize(vec3(-0.45, 0.55, 0.7));
 
   for (int j = -1; j <= 1; j++) {
@@ -103,26 +114,35 @@ void main() {
       float shade = clamp(dot(n, lightDir), 0.0, 1.0);
       float glint = pow(shade, 28.0) * clamp(length(slope) * 5.0, 0.0, 1.0);
 
+      // the opening: the same screen, its dots growing until they close up
+      float wet = smoothstep(0.08, 0.62, w.b);
+      float hole = uPitch * 0.78 * sqrt(wet);
+      open = max(open, clamp(0.5 - (length(frag - center) - hole), 0.0, 1.0) * step(0.001, wet));
+
       float lum = dot(photo.rgb, vec3(0.2126, 0.7152, 0.0722));
-      lum = 0.05 + 0.95 * pow(clamp(lum * 1.1, 0.0, 1.0), 0.95);
-      float level = clamp(lum * (0.8 + 0.3 * shade) + glint * 0.4, 0.0, 1.0);
-      float radius = 0.5 * uPitch * 0.9 * sqrt(level);
+      // shadows make the dots; the foot of the figure closes to solid ink
+      float dark = 1.0 - pow(clamp(lum * 1.35, 0.0, 1.0), 0.62);
+      dark = max(dark, smoothstep(0.16, 0.02, uv.y));
+      float level = clamp(dark * (1.12 - 0.12 * shade) - glint * 0.4, 0.0, 1.0);
+      float radius = uPitch * 0.74 * sqrt(level);
 
       float cov = clamp(0.5 - (length(frag - center) - radius), 0.0, 1.0);
-      cov *= smoothstep(0.35, 0.65, photo.a);
       if (cov <= best.a) continue;
 
-      float wet = smoothstep(0.06, 0.55, w.b);
-      float crest = smoothstep(0.06, 0.3, w.r);
-      // at rest the dots carry the photo's tone, not one flat white
-      vec3 tone = uInk * mix(0.45, 1.0, smoothstep(0.0, 0.8, lum));
-      vec3 col = mix(tone, photo.rgb * (0.85 + 0.35 * shade), wet);
-      col = mix(col, uEmber, crest * 0.75);
-      col += glint * 0.35;
-      best = vec4(col * cov, cov);
+      float crest = smoothstep(0.05, 0.22, w.r);
+      vec3 col = mix(uInk, uCrest, crest * 0.4);
+      best = vec4(col, cov);
     }
   }
-  fragColor = best;
+  // the photograph sits under the water, so the ripple bends it a little
+  vec2 bend = vec2(
+    texture(tWater, here + vec2(uWaterTexel.x, 0.0)).r - texture(tWater, here - vec2(uWaterTexel.x, 0.0)).r,
+    texture(tWater, here + vec2(0.0, uWaterTexel.y)).r - texture(tWater, here - vec2(0.0, uWaterTexel.y)).r
+  );
+  vec4 bent = texture(tPhoto, here + bend * uPitch * 2.0 / uRes);
+  vec3 photograph = mix(under.rgb, bent.rgb, step(0.95, bent.a)) + max(bend.x + bend.y, 0.0) * 0.25;
+  vec3 color = mix(mix(uGround, best.rgb, best.a), photograph, open);
+  fragColor = vec4(color * body, body);
 }
 `;
 
@@ -174,14 +194,11 @@ export async function startPortraitWaves(figure: HTMLElement) {
 	figure.append(canvas);
 
 	const styles = getComputedStyle(figure);
-	const ink = toRgb(
-		styles.getPropertyValue("--color-ink").trim(),
-		[0.94, 0.93, 0.9],
-	);
-	const ember = toRgb(
-		styles.getPropertyValue("--color-accent").trim(),
-		[0.95, 0.42, 0.17],
-	);
+	const token = (name: string, fallback: [number, number, number]) =>
+		toRgb(styles.getPropertyValue(name).trim(), fallback);
+	const ink = token("--color-paper", [0.07, 0.05, 0.04]);
+	const crest = token("--color-ink", [0.94, 0.93, 0.9]);
+	const ground = token("--color-field", [0.95, 0.42, 0.17]);
 
 	const geometry = new Triangle(gl);
 	const photoTexture = new Texture(gl, {
@@ -220,7 +237,9 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		uImpulse: { value: 0 },
 		uDamping: { value: DAMPING },
 		uDry: { value: DRY },
-		uWetGain: { value: WET_GAIN },
+		uReveal: { value: 0 },
+		uRevealRadius: { value: 100 },
+		uOpen: { value: OPEN },
 	};
 	const waterMesh = new Mesh(gl, {
 		geometry,
@@ -241,7 +260,8 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		uWaterTexel: { value: [1 / 4, 1 / 4] },
 		uTime: { value: 0 },
 		uInk: { value: ink },
-		uEmber: { value: ember },
+		uCrest: { value: crest },
+		uGround: { value: ground },
 	};
 	const dotsMesh = new Mesh(gl, {
 		geometry,
@@ -280,8 +300,10 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		lastX: 0,
 		lastY: 0,
 		inside: false,
+		aimX: 0,
+		aimY: 0,
 		burst: 0,
-		still: 0,
+		hold: 0, // seconds the opening stays without a hovering pointer
 	};
 	let clock = 0;
 	let time = 0;
@@ -292,20 +314,15 @@ export async function startPortraitWaves(figure: HTMLElement) {
 
 	const step = (dt: number) => {
 		clock = Math.min(clock + dt * STEPS_PER_SECOND, 4);
+		const ease = 1 - Math.exp(-dt * FOLLOW);
+		pointer.x += (pointer.aimX - pointer.x) * ease;
+		pointer.y += (pointer.aimY - pointer.y) * ease;
+		pointer.hold = Math.max(0, pointer.hold - dt);
 		const moved = Math.hypot(
 			pointer.x - pointer.lastX,
 			pointer.y - pointer.lastY,
 		);
-		let impulse = pointer.inside ? Math.min(moved / 14, 1) * 0.3 : 0;
-		if (pointer.inside && moved < 0.5) {
-			pointer.still += dt * 1000;
-			if (pointer.still > IDLE_DROP_MS) {
-				pointer.still = 0;
-				impulse += 0.2;
-			}
-		} else {
-			pointer.still = 0;
-		}
+		let impulse = pointer.inside ? Math.min(moved / 18, 1) * 0.12 : 0;
 		impulse += pointer.burst;
 		pointer.burst = 0;
 
@@ -314,6 +331,9 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		waterUniforms.uFrom.value = [pointer.lastX, height - pointer.lastY];
 		waterUniforms.uTo.value = [pointer.x, height - pointer.y];
 		waterUniforms.uRadius.value = Math.max(18, width * 0.045);
+		waterUniforms.uReveal.value =
+			pointer.inside || pointer.hold > 0 ? 1 : 0;
+		waterUniforms.uRevealRadius.value = Math.max(80, width * 0.21);
 		while (clock >= 1) {
 			clock -= 1;
 			waterUniforms.tState.value = water.read.texture;
@@ -362,17 +382,21 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		return { x: e.clientX - box.left, y: e.clientY - box.top };
 	};
 
+	const place = (x: number, y: number) => {
+		pointer.x = pointer.lastX = pointer.aimX = x;
+		pointer.y = pointer.lastY = pointer.aimY = y;
+	};
+
 	figure.addEventListener("pointerenter", (e) => {
 		const at = locate(e);
-		pointer.x = pointer.lastX = at.x;
-		pointer.y = pointer.lastY = at.y;
+		place(at.x, at.y);
 		pointer.inside = e.pointerType !== "touch";
 	});
 	figure.addEventListener("pointermove", (e) => {
 		if (e.pointerType === "touch") return;
 		const at = locate(e);
-		pointer.x = at.x;
-		pointer.y = at.y;
+		pointer.aimX = at.x;
+		pointer.aimY = at.y;
 		pointer.inside = true;
 	});
 	figure.addEventListener("pointerleave", () => {
@@ -380,9 +404,9 @@ export async function startPortraitWaves(figure: HTMLElement) {
 	});
 	figure.addEventListener("pointerdown", (e) => {
 		const at = locate(e);
-		pointer.x = pointer.lastX = at.x;
-		pointer.y = pointer.lastY = at.y;
-		pointer.burst = 1.1;
+		place(at.x, at.y);
+		pointer.burst = 0.5;
+		if (e.pointerType === "touch") pointer.hold = 0.9;
 	});
 
 	new ResizeObserver(resize).observe(figure);
@@ -395,11 +419,12 @@ export async function startPortraitWaves(figure: HTMLElement) {
 		start();
 	});
 
-	// one splash on the face when the portrait first comes into view
+	// the face opens once when the portrait first comes into view
 	window.setTimeout(() => {
-		pointer.x = pointer.lastX = width * 0.47;
-		pointer.y = pointer.lastY = height * 0.34;
-		pointer.burst = 0.9;
+		if (pointer.inside) return;
+		place(width * 0.47, height * 0.3);
+		pointer.burst = 0.3;
+		pointer.hold = 0.9;
 	}, 900);
 
 	start();

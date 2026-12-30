@@ -12,9 +12,8 @@ const { t } = Astro.props;
 
 <section class="section index" aria-labelledby="index-title">
 	<div class="container index-grid">
-		<h2 id="index-title" class="index-title" data-reveal>{t.ui.indexTitle}</h2>
-
-		<div class="index-body">
+		<div class="index-body" data-thread="index">
+			<h2 id="index-title" class="index-title" data-reveal>{t.ui.indexTitle}</h2>
 			<ul class="index-list" data-reveal>
 				{
 					t.work.projects.map((project) => (

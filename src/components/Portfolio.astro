@@ -24,16 +24,25 @@ const canonical = getLocaleUrl(locale);
 <Layout locale={locale} t={t} canonical={canonical}>
 	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>
 	<Nav t={t} locale={locale} />
-	<main id="conteudo">
-		<Hero t={t} />
-		<Work t={t} />
-		<WorkIndex t={t} />
-		<About t={t} />
-		<Pillars t={t} />
-		<Stack t={t} />
-		<OpenSource t={t} />
-	</main>
-	<Contact t={t} />
+	<div class="page">
+		<svg class="thread thread--back" fill="none" aria-hidden="true">
+			<path></path>
+			<circle></circle>
+		</svg>
+		<svg class="thread thread--front" fill="none" aria-hidden="true">
+			<path></path>
+		</svg>
+		<main id="conteudo">
+			<Hero t={t} />
+			<Work t={t} />
+			<WorkIndex t={t} />
+			<About t={t} />
+			<Pillars t={t} />
+			<Stack t={t} />
+			<OpenSource t={t} />
+		</main>
+		<Contact t={t} />
+	</div>
 
 	<script>
 		import "../scripts/portfolio.ts";

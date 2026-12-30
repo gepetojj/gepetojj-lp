@@ -1,26 +1,16 @@
-/* Hallmark · shape: Portfolio Grid, index-led · genre: editorial · theme: brand · redesign: full
- * paper: oklch(16.5% 0.009 55) · accent: oklch(70% 0.19 42) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Settled, the name on six columns, the portrait on six · job: hire · nav: edge-aligned, wordmark, four destinations, locale, one quiet action · footer: statement, the closing line large over the links · signature: the portrait as a halftone on water: the pointer pushes a simulated surface, crests turn the dots ember, the wake shows the photograph in colour
- * axes: dark/grotesk-sans/warm · posture: Restrained, one accent field band (Frentes) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the brand palette and faces are locked by DESIGN.md; the variety comes from the shape: work leads as a showcase plus an index, the stack is a table, the close is a statement */
-/* Hallmark · hero-review: ship · 4 findings · 2 resolved (the name set larger on six columns, contact made the filled action), 1 to the owner (a lead only he could write), 1 answered (the dither at 375 still reads) */
-/* Hallmark · finish-review: subagent · fix · 7 findings · 5 resolved (the name holds one line at 1440, the pair shares one frame ratio, the portrait wipes once in view on touch, every shot shows Visitar site, the gap after the index evened) · 2 to the owner (pictures stay inside the index rows by intent, two section heads are his words) · gap: availability and the handle left the hero for the close */
-/* Hallmark · answered the portrait water · the owner asked for waves that echo across the portrait, after React Bits PatternWaves; a WebGL wave simulation inside the figure only, the system cursor stays, it pauses off screen and in hidden tabs, and under reduced motion or without WebGL2 the pre-rendered dither stays with hover showing the photograph */
-/* Hallmark · dropped 18:18 · the live local clock: 66 names a locale strip under the hero; the place moved to the footer */
-/* Hallmark · dropped Navegação, Comece por aqui, Em outros lugares, Status · the footer column heads: the statement footer sets its links in one row */
-/* Hallmark · reworded "Link Soluções", "Spark", "Disppa", "Comentta" from h3 to captions and index rows · the names are kept word for word; the work is a showcase and an index */
-/* Hallmark · reworded "Mais produtos" to "Todos os produtos" and "Técnicas" to a table caption · the index now lists every product; the stack is a table with its own heads */
-/* Hallmark · reworded the hero lead, the about paragraphs, two repo lines and two section sublines · 58 names the screen budget and the hero's two text blocks */
-/* Hallmark · dropped Leadership (leadership-title) and the Four fronts copy · the 2026-11 briefing folds them into How I work, kept in the accent band; Link Soluções, SC Finance, Capi Legal and RifaSimples leave the index for one line under it */
-/* Hallmark · reworded every locale to the 2026-11 briefing · EN/ES lead with Software Engineer, AI Products, PT keeps CTO; the unconfirmed 34+, 50k+ and R$600k+ figures replaced by the four confirmed ones; email stays oi@gepetojj.com by the owner */
-/* Hallmark · answered 34 and 50 · base.css sets overflow-x: clip on html and body and overflow-wrap on every heading; the linter reads the component files alone */
-/* Hallmark · waive 59 · the 68px gap is measured from the closed details bodies of the index rows · painted, the index ends 240px above the about statement, the same step as the other seams */
-/* Hallmark · dismissed 58 · the window at y=2500 counts the bodies of the closed details rows in the index; closed, the index shows about 70 words, one opened row adds about 45 */
-/* Hallmark · reworded "Arapiraca, AL — Brasil" to "Alagoas, Brasil" (the owner asked to drop the city) and dropped "Todos os direitos reservados" · 19 names the dash and the stock footer line */
+/* Hallmark · shape: Split Studio, woven · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(16.5% 0.009 55) · accent: oklch(70% 0.19 42) · display: Schibsted Grotesk · body: Schibsted Grotesk · hero: Poster, the name across the ember field, the portrait printed in one ink standing in front of it, lassoed by the line · job: hire · nav: edge-aligned, wordmark, four destinations, locale, one quiet action · footer: statement beside the mark, tied by the line · signature: the laço, the stroke of the mark as one line drawn by the scroll from the portrait to the J and the P, its ember grain at the tip
+ * idea: "one line ties the person, the work and the mark" · axes: dark/grotesk-sans/warm · posture: Committed, ember fields for the hero and How I work · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, the stack and the repositories stay plain rows so the line has room */
+/* Hallmark · waive 23 · posture Committed, the ember is the --color-field token · the owner picked the ember hero on 2026-12-29 */
+/* Hallmark · answered F4 · one primary button; on the ember field it is printed in ink so it can be seen */
+/* Hallmark · dismissed F16 · ::selection and scrollbar-color are themed in base.css */
+/* Hallmark · answered the scroll line · the owner chose this direction on 2026-12-29; it is the page's one scroll pattern, routed around text, whole and still under reduced motion */
+/* Hallmark · answered the portrait water · kept by the owner: a WebGL wave inside the figure only, off screen it pauses, without WebGL2 or under reduced motion the pre-rendered print stays */
 
 :root {
 	--display-weight: 400;
 	--nav-height: 72px;
-	--stage-visual: min(66svh, 640px);
 }
 
 html {
@@ -144,6 +134,34 @@ figure {
 	border-color: var(--color-paper-3);
 }
 
+/* on the ember field the control is ink */
+.btn--ink {
+	border-color: var(--color-paper);
+	background: var(--color-paper);
+	color: var(--color-ink);
+}
+
+.btn--ink:hover {
+	border-color: var(--color-paper-3);
+	background: var(--color-paper-3);
+}
+
+.btn--line {
+	border-color: var(--color-field-ink);
+	background: transparent;
+	color: var(--color-field-ink);
+}
+
+.btn--line:hover {
+	background: var(--color-accent-hi);
+	border-color: var(--color-field-ink);
+}
+
+.hero :focus-visible,
+.nav.on-field :focus-visible {
+	outline-color: var(--color-field-ink);
+}
+
 .text-link {
 	display: inline-flex;
 	align-items: center;
@@ -170,29 +188,22 @@ figure {
 	padding-block: var(--section-gap);
 }
 
-.head-split {
+.head {
 	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: var(--gap-columns);
-	row-gap: var(--space-md);
-	align-items: end;
-	margin-bottom: var(--space-2xl);
+	gap: var(--space-md);
+	margin-bottom: var(--space-3xl);
 }
 
-.head-split h2 {
-	grid-column: 1 / span 6;
+.head h2,
+.statement {
+	font-size: var(--text-poster);
+	line-height: 1;
+	letter-spacing: -0.04em;
 }
 
-.head-split .lead {
-	grid-column: 8 / span 5;
+.head .lead {
+	max-width: 34ch;
 	color: var(--color-ink-2);
-}
-
-@media (max-width: 60rem) {
-	.head-split h2,
-	.head-split .lead {
-		grid-column: 1 / -1;
-	}
 }
 
 /* ==========================================================================
@@ -213,6 +224,47 @@ figure {
 .nav.menu-open {
 	background: var(--color-paper);
 	border-bottom-color: var(--color-rule);
+}
+
+/* over the hero the bar belongs to the ember field */
+.nav.on-field:not(.menu-open) {
+	border-bottom-color: transparent;
+	background: var(--color-field);
+}
+
+.nav.on-field:not(.menu-open)
+	:is(
+		.nav-brand,
+		.nav-mark,
+		.nav-links a,
+		.locale-link,
+		.nav-cta,
+		.nav-toggle
+	) {
+	color: var(--color-field-ink);
+}
+
+.nav.on-field:not(.menu-open) .nav-mark-grain {
+	fill: var(--color-ink);
+}
+
+.nav.on-field:not(.menu-open) .nav-links a:hover,
+.nav.on-field:not(.menu-open) .locale-link:is(:hover, .active) {
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.4em;
+}
+
+.nav.on-field:not(.menu-open) .nav-links a.active {
+	background: transparent;
+}
+
+.nav.on-field:not(.menu-open) .nav-cta {
+	border-color: var(--color-field-ink);
+}
+
+.nav.on-field:not(.menu-open) :is(.nav-cta, .nav-toggle):hover {
+	background: var(--color-accent-hi);
 }
 
 .nav-inner {
@@ -433,70 +485,130 @@ figure {
 }
 
 /* ==========================================================================
-   Hero: Stage
+   The laço: one line down the page (src/scripts/thread.ts)
+   ========================================================================== */
+
+.page {
+	position: relative;
+	isolation: isolate;
+}
+
+.page .container {
+	position: relative;
+	z-index: var(--z-base);
+}
+
+.thread {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: 0;
+	width: 100%;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.has-thread .thread {
+	visibility: visible;
+}
+
+.thread--front {
+	z-index: 3;
+}
+
+.thread path {
+	stroke: var(--color-ink);
+	stroke-width: var(--thread, 16px);
+}
+
+.thread circle {
+	fill: var(--color-accent);
+	transition: opacity var(--dur-micro) var(--ease-out);
+}
+
+.thread circle.on-field {
+	fill: var(--color-field-ink);
+}
+
+/* ==========================================================================
+   Hero: Poster, the name behind the person
    ========================================================================== */
 
 .hero {
-	display: grid;
 	min-height: 100svh;
-	padding-top: var(--nav-height);
+	background: var(--color-field);
+	color: var(--color-field-ink);
 }
 
-.stage-grid {
+/* no z-index here: the name, the portrait and the line stack in .page */
+.page .stage {
+	position: static;
 	display: grid;
-	grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-	align-items: center;
-	gap: var(--space-3xl);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	grid-template-rows: auto minmax(0, 1fr);
+	column-gap: var(--gap-columns);
+	height: 100svh;
+	min-height: 620px;
+	max-height: 1080px;
+	padding-top: calc(var(--nav-height) + var(--space-sm));
 }
 
 .stage-name {
+	position: relative;
+	z-index: 1;
+	grid-column: 1 / -1;
+	grid-row: 1;
 	max-width: none;
-	font-size: clamp(3.5rem, 6.4vw, 5.75rem);
-	white-space: nowrap;
+	color: var(--color-field-ink);
+	font-size: var(--text-name);
 	font-weight: 500;
-	line-height: 0.98;
-	letter-spacing: -0.035em;
-}
-
-.stage-lead {
-	margin-top: var(--space-lg);
-	max-width: 30ch;
-	color: var(--color-ink-2);
-}
-
-.stage-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--space-sm);
-	margin-top: var(--space-xl);
+	line-height: 0.92;
+	letter-spacing: -0.055em;
+	white-space: nowrap;
+	margin-left: -0.03em;
 }
 
 .portrait {
 	position: relative;
-	justify-self: end;
-	width: var(--stage-visual);
+	z-index: 2;
+	grid-column: 1 / -1;
+	grid-row: 1 / -1;
+	align-self: end;
+	justify-self: center;
+	width: min(79svh, 58vw, 860px);
 	aspect-ratio: 1;
 	background: transparent;
-	-webkit-mask-image: linear-gradient(
-		to bottom,
-		var(--color-ink) 74%,
-		transparent 99%
-	);
-	mask-image: linear-gradient(
-		to bottom,
-		var(--color-ink) 74%,
-		transparent 99%
-	);
+	transform: translateX(6%);
 }
 
 .portrait img {
 	object-fit: contain;
 }
 
-/* Water on the portrait: src/scripts/portrait-waves.ts draws the dots
-   with WebGL from the photograph and a wave simulation; once its first
-   frame is up the figure gets .is-gl and the pre-rendered dither steps
-   back. Without WebGL2, or under reduced motion, the dither stays. */
+.stage-copy {
+	position: relative;
+	z-index: 4;
+	grid-column: 1 / span 4;
+	grid-row: 2;
+	align-self: end;
+	max-width: 21rem;
+	padding-bottom: var(--space-2xl);
+}
+
+.stage-lead {
+	max-width: 22ch;
+	color: var(--color-field-ink);
+}
+
+.stage-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
+	margin-top: var(--space-lg);
+}
+
+/* Water on the print: src/scripts/portrait-waves.ts draws the dots with
+   WebGL; once its first frame is up the figure gets .is-gl. Without WebGL2,
+   or under reduced motion, the pre-rendered print stays. */
 .portrait > .portrait-photo {
 	opacity: 0;
 	pointer-events: none;
@@ -517,14 +629,6 @@ figure {
 	opacity: 1;
 }
 
-.portrait > .portrait-dither {
-	transition: opacity var(--dur-long) var(--ease-out);
-}
-
-.portrait.is-gl > .portrait-dither {
-	opacity: 0;
-}
-
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
 	.portrait:hover > .portrait-photo {
 		opacity: 1;
@@ -535,110 +639,143 @@ figure {
 	animation: settle 640ms var(--ease-out) both;
 }
 
-.portrait.settle {
-	animation-delay: 80ms;
+.stage-copy.settle {
+	animation-delay: 120ms;
 }
 
 @keyframes settle {
 	from {
 		opacity: 0;
-		transform: translateY(8px);
+		transform: translateY(12px);
 	}
 }
 
 @media (max-width: 60rem) {
 	.hero {
-		min-height: auto;
-		padding-block: calc(var(--nav-height) + var(--space-lg))
-			var(--space-2xl);
+		background: linear-gradient(
+			var(--color-field) var(--stage-split),
+			var(--color-paper) 0
+		);
+		--stage-split: calc(100% - 15rem);
 	}
 
-	.stage-name {
-		white-space: normal;
-	}
-
-	.stage-grid {
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-xl);
+	.page .stage {
+		grid-template-rows: auto minmax(0, 1fr) 15rem;
+		min-height: 660px;
+		max-height: 1000px;
 	}
 
 	.portrait {
-		order: -1;
-		justify-self: start;
-		width: min(82vw, 420px);
+		grid-row: 1 / 3;
+		width: clamp(250px, 100svh - 15rem - 210px, 100% + 2 * var(--gutter));
+		margin-inline: calc(var(--gutter) * -1);
+		transform: none;
+	}
+
+	.stage-copy {
+		grid-column: 1 / -1;
+		grid-row: 3;
+		align-self: center;
+		max-width: none;
+		padding-bottom: 0;
+	}
+
+	.stage-lead {
+		max-width: 32ch;
+		color: var(--color-ink);
+	}
+
+	.stage-actions .btn--ink {
+		border-color: var(--color-accent);
+		background: var(--color-accent);
+		color: var(--color-accent-ink);
+	}
+
+	.stage-actions .btn--line {
+		border-color: var(--color-rule);
+		color: var(--color-ink);
+	}
+}
+
+@media (max-width: 40rem) {
+	.stage-name {
+		white-space: normal;
+		line-height: 0.82;
 	}
 }
 
 /* ==========================================================================
-   Showcase: one capture across, two beneath at 7 and 5
+   Work: three captures, the line woven behind them
    ========================================================================== */
 
 .showcase {
-	padding-top: var(--section-gap-s);
+	padding-top: var(--section-gap-l);
+}
+
+.weave {
+	display: grid;
+	row-gap: var(--section-gap-l);
 }
 
 .shot {
 	display: grid;
-	gap: var(--space-md);
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gap-columns);
+	align-items: end;
 	color: var(--color-ink);
 	text-decoration: none;
 }
 
 .shot-frame {
-	aspect-ratio: 16 / 9;
+	grid-column: 1 / span 8;
+	grid-row: 1;
+	aspect-ratio: 16 / 10;
 	border-radius: var(--radius-card);
 	background: var(--color-paper-2);
 }
 
 .shot-frame > img {
 	object-position: 50% 0;
+	border-radius: var(--radius-card);
 	outline: 1px solid var(--color-frame);
 	outline-offset: -1px;
-	border-radius: var(--radius-card);
-}
-
-.shot--lead .shot-frame {
-	aspect-ratio: 2 / 1;
 }
 
 .shot-caption {
+	grid-column: 9 / span 4;
+	grid-row: 1;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	column-gap: var(--space-lg);
-	row-gap: var(--space-2xs);
-	align-items: baseline;
+	gap: var(--space-xs);
+	justify-items: start;
+}
+
+.shot:nth-child(even) .shot-frame {
+	grid-column: 5 / span 8;
+}
+
+.shot:nth-child(even) .shot-caption {
+	grid-column: 1 / span 4;
 }
 
 .shot-name {
-	font-size: var(--text-title);
-	letter-spacing: -0.02em;
-	text-decoration: underline;
-	text-decoration-color: transparent;
-	text-underline-offset: 0.2em;
-	text-decoration-thickness: 1px;
-	transition: text-decoration-color var(--dur-short) var(--ease-out);
-}
-
-.shot:hover .shot-name {
-	text-decoration-color: var(--work-accent);
-}
-
-.shot:active .shot-name {
-	color: var(--color-ink-2);
+	font-size: var(--text-display-s);
+	letter-spacing: -0.04em;
+	line-height: 1;
 }
 
 .shot-fact {
-	grid-column: 1;
+	max-width: 24ch;
 	color: var(--color-ink-2);
+	font-size: var(--text-lead);
+	line-height: 1.35;
 }
 
 .shot-visit {
-	grid-column: 2;
-	grid-row: 1;
-	color: var(--color-ink-2);
-	font-size: var(--text-sm);
+	margin-top: var(--space-xs);
+	color: var(--color-ink);
+	font-weight: 500;
 	text-decoration: underline;
-	text-decoration-color: var(--color-rule);
+	text-decoration-color: var(--color-muted);
 	text-underline-offset: 0.3em;
 	transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
@@ -647,32 +784,25 @@ figure {
 	text-decoration-color: var(--color-accent);
 }
 
-.shot-pair {
-	display: grid;
-	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-	gap: var(--gap-columns);
-	margin-top: var(--space-2xl);
-	align-items: start;
-}
-
-.shot--narrow .shot-frame {
-	aspect-ratio: 16 / 10;
-}
-
-.shot--wide .shot-frame {
-	aspect-ratio: 16 / 10;
+.shot:active .shot-name {
+	color: var(--color-ink-2);
 }
 
 @media (max-width: 60rem) {
-	.shot-pair {
-		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--space-xl);
+	.weave {
+		row-gap: var(--space-3xl);
 	}
 
-	.shot--lead .shot-frame,
-	.shot--narrow .shot-frame,
-	.shot--wide .shot-frame {
-		aspect-ratio: 16 / 10;
+	.shot {
+		row-gap: var(--space-lg);
+	}
+
+	.shot .shot-frame,
+	.shot .shot-caption,
+	.shot:nth-child(even) .shot-frame,
+	.shot:nth-child(even) .shot-caption {
+		grid-column: 1 / -1;
+		grid-row: auto;
 	}
 }
 
@@ -681,7 +811,7 @@ figure {
    ========================================================================== */
 
 .index {
-	padding-top: var(--space-3xl);
+	padding-top: var(--section-gap-l);
 	padding-bottom: var(--space-3xl);
 }
 
@@ -693,10 +823,8 @@ figure {
 }
 
 .index-title {
-	grid-column: 1 / span 3;
-	font-size: var(--text-title);
-	letter-spacing: -0.02em;
-	line-height: 1.2;
+	margin-bottom: var(--space-xl);
+	font-size: var(--text-section);
 }
 
 .index-body {
@@ -714,7 +842,7 @@ figure {
 
 .case-row {
 	display: grid;
-	grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 2fr) 24px;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr) 24px;
 	align-items: baseline;
 	gap: var(--space-lg);
 	min-height: 72px;
@@ -730,14 +858,24 @@ figure {
 
 .case-name {
 	color: var(--color-ink);
-	font-size: var(--text-title);
-	letter-spacing: -0.02em;
-	line-height: 1.2;
+	font-size: var(--text-section);
+	letter-spacing: -0.035em;
+	line-height: 1.05;
 	transition: color var(--dur-short) var(--ease-out);
 }
 
 .case-row:hover .case-name {
 	color: var(--color-accent-hi);
+}
+
+/* one row leads, the others step back */
+@media (hover: hover) {
+	.index-list:has(.case-row:hover)
+		.case:not([open])
+		.case-row:not(:hover)
+		.case-name {
+		color: var(--color-muted);
+	}
 }
 
 .case-row:focus-visible {
@@ -816,7 +954,6 @@ figure {
 }
 
 @media (max-width: 60rem) {
-	.index-title,
 	.index-body {
 		grid-column: 1 / -1;
 	}
@@ -842,29 +979,27 @@ figure {
 }
 
 /* ==========================================================================
-   About: statement, prose beside the user's own figures
+   About: a statement, then prose and figures beside the open column
    ========================================================================== */
 
 .about {
-	padding-top: var(--section-gap);
+	padding-top: calc(var(--section-gap-l) + var(--space-xl));
 }
 
 .statement {
-	max-width: 22ch;
-	font-size: var(--text-display-s);
-	line-height: 1.04;
+	max-width: 17ch;
 }
 
 .about-grid {
 	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	column-gap: var(--gap-columns);
-	row-gap: var(--space-xl);
-	margin-top: var(--space-3xl);
+	row-gap: var(--space-3xl);
+	margin-top: var(--section-gap-l);
 }
 
 .about-prose {
-	grid-column: 1 / span 6;
+	grid-column: 5 / span 7;
 	display: grid;
 	gap: var(--space-lg);
 	font-size: var(--text-lead);
@@ -872,93 +1007,101 @@ figure {
 }
 
 .figures {
-	grid-column: 8 / span 5;
-	align-self: start;
+	grid-column: 5 / -1;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2xl) var(--gap-columns);
 }
 
 .figures > div {
 	display: grid;
-	gap: var(--space-2xs);
-	padding-block: var(--space-lg);
-	border-top: 1px solid var(--color-rule);
-}
-
-.figures > div:first-child {
-	padding-top: 0;
-	border-top: 0;
+	gap: var(--space-xs);
+	align-content: start;
 }
 
 .figures .figure {
-	font-variant-numeric: tabular-nums;
 	color: var(--color-ink);
-	font-size: var(--text-3xl);
-	font-weight: 500;
-	letter-spacing: -0.03em;
+	font-size: var(--text-poster);
+	font-variant-numeric: proportional-nums;
+	letter-spacing: -0.05em;
 	line-height: 1;
+	white-space: nowrap;
 }
 
 .figures dd {
+	max-width: 26ch;
 	color: var(--color-ink-2);
 }
 
 @media (max-width: 60rem) {
+	.about-grid {
+		margin-top: var(--space-2xl);
+	}
+
 	.about-prose,
 	.figures {
 		grid-column: 1 / -1;
 	}
 }
 
+@media (max-width: 40rem) {
+	.figures {
+		row-gap: var(--space-xl);
+	}
+}
+
 /* ==========================================================================
-   Band: the one accent field (Frentes)
+   How I work: the second ember field
    ========================================================================== */
 
 .band {
-	padding-block: var(--section-gap-s);
+	padding-block: var(--section-gap-l);
 	background: var(--color-field);
 	color: var(--color-field-ink);
 }
 
 .band h2,
-.band h3 {
+.band h3,
+.band .head .lead {
 	color: var(--color-field-ink);
 }
 
-.band .head-split .lead {
-	color: var(--color-field-ink-2);
-}
-
-.rows {
-	border-top: 1px solid var(--color-field-rule);
-}
-
-.rows > li {
+.habits {
 	display: grid;
-	grid-template-columns: repeat(12, minmax(0, 1fr));
-	column-gap: var(--gap-columns);
-	align-items: baseline;
-	padding-block: var(--space-lg);
-	border-bottom: 1px solid var(--color-field-rule);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2xl) var(--gap-columns);
+	width: calc(100% * 9 / 12);
 }
 
-.rows h3 {
-	grid-column: 1 / span 6;
-	font-size: var(--text-title);
-	letter-spacing: -0.02em;
+.habits li {
+	display: grid;
+	gap: var(--space-sm);
+	align-content: start;
 }
 
-.rows p {
-	grid-column: 8 / span 5;
+.habits h3 {
+	font-size: var(--text-2xl);
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+}
+
+.habits p {
+	max-width: 45ch;
 	color: var(--color-field-ink-2);
+	font-size: var(--text-lead);
+	line-height: 1.4;
 }
 
 @media (max-width: 60rem) {
-	.rows h3,
-	.rows p {
-		grid-column: 1 / -1;
+	.habits {
+		width: 100%;
 	}
+}
 
-	.rows p {
-		margin-top: var(--space-xs);
+@media (max-width: 40rem) {
+	.habits {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--space-xl);
 	}
 }
 
@@ -967,14 +1110,14 @@ figure {
    ========================================================================== */
 
 .stack-table {
-	width: 100%;
+	width: calc(100% * 10 / 12);
 	border-collapse: collapse;
 	text-align: left;
 }
 
 .stack-table th,
 .stack-table td {
-	padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+	padding: var(--space-lg) var(--space-lg) var(--space-lg) 0;
 	border-bottom: 1px solid var(--color-rule);
 	vertical-align: baseline;
 	font-weight: 400;
@@ -1004,6 +1147,10 @@ figure {
 }
 
 @media (max-width: 60rem) {
+	.stack-table {
+		width: 100%;
+	}
+
 	.stack-table thead {
 		position: absolute;
 		width: 1px;
@@ -1019,7 +1166,7 @@ figure {
 		border-bottom: 1px solid var(--color-rule);
 	}
 
-	.stack-table th,
+	.stack-table tbody th,
 	.stack-table td {
 		width: auto;
 		padding: 0;
@@ -1035,13 +1182,28 @@ figure {
 	padding-bottom: var(--section-gap-l);
 }
 
+.oss-grid {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gap-columns);
+}
+
+.oss-body {
+	grid-column: 4 / -1;
+	min-width: 0;
+}
+
+.oss .head {
+	margin-bottom: var(--space-2xl);
+}
+
 .repo-list {
 	border-top: 1px solid var(--color-rule);
 }
 
 .repo {
 	display: grid;
-	grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr);
+	grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 1.4fr);
 	align-items: baseline;
 	gap: var(--space-lg);
 	padding-block: var(--space-lg);
@@ -1085,6 +1247,10 @@ figure {
 }
 
 @media (max-width: 60rem) {
+	.oss-body {
+		grid-column: 1 / -1;
+	}
+
 	.repo {
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-xs);
@@ -1102,15 +1268,70 @@ figure {
 .closing {
 	padding-top: var(--section-gap);
 	background: var(--color-paper-sunk);
-	border-top: 1px solid var(--color-rule);
+}
+
+/* the line arrives at the top of the stem and the mark ties itself */
+.closing-mark {
+	position: absolute;
+	top: 0;
+	right: 4%;
+	height: min(27rem, 54svh);
+	aspect-ratio: 42 / 60;
+}
+
+.closing-mark svg {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+
+.closing-mark path {
+	stroke: var(--color-ink);
+	stroke-width: 6;
+}
+
+.closing-mark circle {
+	fill: var(--color-accent);
+}
+
+.has-thread .closing-mark path {
+	stroke-width: 2.6;
+	stroke-dasharray: 1 1;
+	stroke-dashoffset: 1;
+	visibility: hidden;
+	transition:
+		stroke-dashoffset 300ms var(--ease-in-out),
+		stroke-width 300ms var(--ease-in-out),
+		visibility 0s 300ms;
+}
+
+.has-thread .closing-mark circle {
+	opacity: 0;
+}
+
+.has-thread .closing-mark.is-tied path {
+	stroke-width: 6;
+	stroke-dashoffset: 0;
+	visibility: visible;
+	transition:
+		stroke-dashoffset 1100ms var(--ease-in-out),
+		stroke-width 1400ms var(--ease-out) 300ms;
+}
+
+.has-thread .closing-mark.is-tied circle {
+	opacity: 1;
+}
+
+.closing-lead {
+	position: relative;
+	min-height: min(27rem, 54svh);
 }
 
 .closing-title {
-	max-width: 20ch;
-	font-size: var(--text-display);
-	font-weight: 400;
+	max-width: 9ch;
+	font-size: var(--text-poster);
 	line-height: 1;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.045em;
 }
 
 .closing-sub {
@@ -1205,6 +1426,13 @@ figure {
 }
 
 @media (max-width: 60rem) {
+	.closing-mark {
+		position: relative;
+		right: auto;
+		height: 15rem;
+		margin-bottom: var(--space-2xl);
+	}
+
 	.footer-links,
 	.footer-place {
 		grid-column: 1 / -1;
@@ -1252,12 +1480,8 @@ figure {
    ========================================================================== */
 
 .anchor-alias {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 1px;
-	height: 1px;
-	pointer-events: none;
+	display: block;
+	height: 0;
 }
 
 .about-now {

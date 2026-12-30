@@ -10,8 +10,9 @@ const { t } = Astro.props;
 ---
 
 <section id="opensource" class="section oss">
-	<div class="container">
-		<div class="head-split" data-reveal>
+	<div class="container oss-grid">
+		<div class="oss-body" data-thread="oss">
+		<div class="head" data-reveal>
 			<h2>{t.openSource.title}</h2>
 			<p class="lead">{t.openSource.subtitle}</p>
 		</div>
@@ -36,5 +37,6 @@ const { t } = Astro.props;
 		<a href="https://github.com/gepetojj" target="_blank" rel="noopener" class="text-link oss-more" data-reveal>
 			{t.openSource.githubCta}
 		</a>
+		</div>
 	</div>
 </section>

@@ -11,9 +11,9 @@ const { t } = Astro.props;
 <section id="sobre" class="section about">
 	<span id="about" class="anchor-alias" aria-hidden="true"></span>
 	<div class="container">
-		<h2 class="statement" data-reveal>{t.about.title}</h2>
+		<h2 class="statement" data-reveal data-thread="statement">{t.about.title}</h2>
 
-		<div class="about-grid">
+		<div class="about-grid" data-thread="prose">
 			<div class="about-prose" data-reveal>
 				{t.about.paragraphs.map((paragraph) => <p set:html={paragraph} />)}
 				<div class="about-now">

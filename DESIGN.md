@@ -1,6 +1,6 @@
 ---
 name: gepetojj.com
-description: CTO portfolio — warm graphite paper, regular-weight grotesk, one ember accent; built and checked with Hallmark
+description: CTO portfolio — ember and graphite fields, giant regular-weight grotesk, one line (the laço) tying the page together
 tokens: src/styles/tokens.css
 colors:
   paper: "oklch(16.5% 0.009 55)"
@@ -13,6 +13,7 @@ colors:
   rule: "oklch(29% 0.01 55)"
   accent: "oklch(70% 0.19 42)"
   accent-ink: "oklch(18% 0.03 40)"
+  field-ink: "oklch(16.5% 0.009 55)"
   field: "oklch(70% 0.19 42)"
 typography:
   display: "Schibsted Grotesk 400 (the hero name 500), tracking -0.03em"
@@ -24,14 +25,15 @@ radius: "card 12px, controls 10px, tags pill"
 
 # Design System: gepetojj.com
 
-## North star: "Ember on Graphite"
+## North star: "O laço"
 
-Premium comes from restraint, scale and real proof. Warm graphite paper, ink type at regular
-weight, real product screenshots and one ember accent that appears only where it matters.
+One line ties the person, the work and the mark. It is the stroke of the logo: it lassoes the
+portrait in the hero, weaves behind the captures, loops beside the story and ends in the stem of
+the J and the P, where the mark ties itself. Around it: two grounds (ember and graphite), type set
+very large at regular weight, real captures and few words.
 
-Reference studied: opusjake.ai. We took its method (regular-weight display, a treated portrait as
-signature, few elements per screen, one committed colour moment, a closing statement) and none of
-its look.
+References studied: aryan.am (scale, flat colour, silence) and deckerj.com (the portrait and the
+work acting out the message). We took the methods and none of the look.
 
 The page is built and checked with the Hallmark skill (`/hallmark redesign`). The stamp at the top
 of `src/styles/portfolio.css` records every decision, waiver and dropped item. Run
@@ -50,39 +52,47 @@ sits there.
 - `public/favicon.svg` switches the stroke for light and dark tabs; `public/favicon.ico`
   (16/32/48) and `public/apple-touch-icon.png` sit on the graphite tile and are rebuilt with
   `node scripts/build-icons.mjs`.
-- `public/og-image.png` (1200×630): mark + wordmark, the name, the hero sentence and the
-  dithered portrait.
+- `public/og-image.png` (1200×630): the hero in one frame (name, one-ink portrait, laço, mark and
+  domain on ember). It serves the three languages, so it carries no sentence. Rebuild it with
+  `node scripts/build-og.mjs`.
 - Never recolour the stroke ember; the grain is the only ember in the mark.
+
+## The laço (`src/scripts/thread.ts`)
+
+- One cream stroke (`--color-ink`), 8 to 22px, with the mark's grain at the tip: ember on graphite,
+  graphite on ember. Drawn by the scroll; the tip sits at 70% of the screen.
+- The path is built from the real boxes marked `data-thread` (portrait, shot, index, statement,
+  prose, band, band-head, stack, oss, mark) and rebuilt on every layout change. When a section
+  moves, edit `route()`. The line may pass behind captures and never behind text: every section
+  leaves it a free column on desktop, and on phones it runs in the gutter.
+- Layers inside `.page`: grounds, back line (0), content (1), portrait (2), front line (3), hero
+  copy (4). Do not give `.hero` or `.stage` a z-index, transform or opacity, or the lasso flattens.
+- Reduced motion: drawn whole, still. No script: no line, and the closing mark shows complete.
 
 ## The page (job: hire)
 
-1. **Hero, Settled 6/6.** The name, one sentence, two actions (email filled, "see work" quiet);
-   the portrait beside it as a halftone on water (`src/scripts/portrait-waves.ts`, WebGL2 + ogl,
-   loaded on demand): a wave equation runs under the dots, the pointer pushes the surface and a
-   click splashes; ripples travel, cross and bounce off the edges. Crests turn the dots ember,
-   the wake shows the photograph in colour and dries back to ink. The pre-rendered dither
-   (`scripts/dither-portrait.mjs`) is the LCP and the fallback (no WebGL2, reduced motion).
-2. **Showcase.** One capture across (Link Soluções), two beneath at 7 and 5 (Spark, Disppa), each
-   with its fact and a visible "Visitar site".
-3. **Index.** Every product as a hairline row (name, fact, role) that opens in place with its
-   capture, description, tags and link.
-4. **About.** A statement, three short paragraphs, and the owner's own figures as a `<dl>`.
-5. **Frentes.** The one ember band: four rows.
-6. **Stack.** A table (area, what for, tools).
-7. **Liderança.** Four across, ink top rule.
-8. **Open source.** Hairline rows, repo names in mono.
-9. **Close.** Statement footer: the question, the email large, copy button, links in one row,
-   place and handle.
+1. **Hero, ember.** The name across the container, the portrait printed in one ink standing in
+   front of it, one sentence, two actions. The print is a halftone on water
+   (`src/scripts/portrait-waves.ts`, WebGL2 + ogl, on demand): around the pointer the
+   photograph opens in colour through the same screen of dots, and closes back to ink behind it. `scripts/dither-portrait.mjs` makes the fallback and LCP image.
+2. **Work.** Three captures on eight columns, alternating sides, caption at the foot of the free
+   four; the line bows through the gaps.
+3. **Index.** Every product as a large row that opens in place; on hover one leads, the rest dim.
+4. **About.** The statement at poster size, prose and four figures on the right, the loop on the left.
+5. **How I work, ember.** Four habits, two by two.
+6. **Stack.** A table on ten columns.
+7. **Open source.** Rows on nine columns.
+8. **Close.** The question, the email, and the mark tied by the line.
 
 ## Rules
 
 - Every colour and face through `tokens.css`; spacing through `--space-*`.
-- Ember only on the primary control, focus, link underlines and the Frentes band.
+- Two ember fields only (hero, How I work). Elsewhere ember is the grain, focus, link underlines
+  and the primary control on graphite; on ember the primary control is ink.
+- `--text-name` is set per container width so the name fills it; `--text-poster` for section heads.
 - Labels, captions, table heads and nav links in the body face, sentence case, untracked. No
-  eyebrows, no middle-dot meta strings, no status dots, no clocks or locale strips.
-- Screenshots come from `capture.mjs` (2x, 1440×900) and sit in `data-slot` frames with an
-  inset outline. Never a drawn browser bar.
-- One reveal (`[data-reveal]`, scoped under `.js`), one hero settle; everything off under
-  `prefers-reduced-motion`. No cursor followers, no parallax.
-- Hero: headline, one sentence of twelve words or fewer, two actions. About 80 words per screen.
-- Regenerate the portrait with `node scripts/dither-portrait.mjs` when `src/assets/eu.png` changes.
+  eyebrows, no middle-dot meta strings, no status dots.
+- Screenshots sit in `data-slot` frames with an inset outline. Never a drawn browser bar.
+- Motion: the line, the portrait water, one reveal, the figures' count. Nothing else. All of it off
+  under `prefers-reduced-motion`.
+- About 80 words per screen.

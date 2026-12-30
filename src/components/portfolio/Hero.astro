@@ -12,28 +12,29 @@ const { t } = Astro.props;
 ---
 
 <header class="hero">
-	<div class="container stage-grid">
+	<div class="container stage">
+		<h1 class="stage-name settle">{t.hero.name}</h1>
 		<div class="stage-copy settle">
-			<h1 class="stage-name">{t.hero.name}</h1>
 			<p class="lead stage-lead">{t.hero.lead}</p>
 			<div class="stage-actions">
-				<a href="mailto:oi@gepetojj.com" class="btn">oi@gepetojj.com</a>
-				<a href="#trabalho" class="btn btn--quiet">{t.hero.ctaWork}</a>
+				<a href="mailto:oi@gepetojj.com" class="btn btn--ink">oi@gepetojj.com</a>
+				<a href="#trabalho" class="btn btn--line">{t.hero.ctaWork}</a>
 			</div>
 		</div>
 
 		<figure
-			class="portrait settle"
+			class="portrait"
 			data-slot="hero"
-			data-alt="Retrato de João Nobre, tratado em pontilhado de 1 bit"
+			data-alt="Retrato de João Nobre, impresso em retícula sobre o campo brasa"
 			data-waves
+			data-thread="portrait"
 		>
 			<Image
 				src={portraitDither}
 				alt={t.hero.portraitAlt}
 				class="portrait-dither"
 				widths={[1040]}
-				sizes="(max-width: 60rem) 90vw, 640px"
+				sizes="(max-width: 60rem) 90vw, 800px"
 				format="png"
 				loading="eager"
 				fetchpriority="high"
@@ -43,8 +44,8 @@ const { t } = Astro.props;
 				alt=""
 				aria-hidden="true"
 				class="portrait-photo"
-				widths={[640, 1040]}
-				sizes="(max-width: 60rem) 90vw, 640px"
+				widths={[640, 1040, 1254]}
+				sizes="(max-width: 60rem) 90vw, 800px"
 				loading="eager"
 			/>
 		</figure>

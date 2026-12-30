@@ -8,13 +8,13 @@ interface Props {
 const { t } = Astro.props;
 ---
 
-<section class="band" aria-labelledby="pillars-title">
+<section class="band" data-thread="band" aria-labelledby="pillars-title">
 	<div class="container">
-		<div class="head-split" data-reveal>
+		<div class="head" data-reveal data-thread="band-head">
 			<h2 id="pillars-title">{t.pillars.title}</h2>
 			<p class="lead">{t.pillars.subtitle}</p>
 		</div>
-		<ul class="rows rows--field" data-reveal>
+		<ul class="habits" data-reveal>
 			{
 				t.pillars.items.map((item) => (
 					<li>
