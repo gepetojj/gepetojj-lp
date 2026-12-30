@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
+import sharp from "sharp";
+
 const page = (path: string) => readFile(`dist${path}`, "utf8");
 const count = (html: string, pattern: RegExp) =>
 	[...html.matchAll(pattern)].length;
@@ -41,4 +43,35 @@ test("from a post, the menu goes back to the portfolio", async () => {
 	const html = await page("/blog/modelo/index.html");
 	assert.match(html, /href="\/#trabalho"/);
 	assert.doesNotMatch(html, /href="#trabalho"/);
+});
+
+test("the post has its own share image, article data and Markdown", async () => {
+	const html = await page("/blog/modelo/index.html");
+	assert.match(html, /og:type" content="article"/);
+	assert.match(
+		html,
+		/og:image" content="https:\/\/gepetojj.com\/blog\/og\/modelo-pt-br.png"/,
+	);
+	const { width, height } = await sharp(
+		"dist/blog/og/modelo-pt-br.png",
+	).metadata();
+	assert.deepEqual([width, height], [1200, 630]);
+	const [, data] = html.match(/ld\+json">([^<]+)</) ?? [];
+	const types = JSON.parse(data)["@graph"].map(
+		(node: { "@type": string }) => node["@type"],
+	);
+	assert.deepEqual(types, [
+		"WebSite",
+		"BlogPosting",
+		"BreadcrumbList",
+		"Person",
+	]);
+	assert.match(await page("/blog/modelo.md"), /\[Peça interativa: O laço/);
+});
+
+test("drafts stay out of what search engines and AI readers follow", async () => {
+	for (const file of ["/sitemap-blog.xml", "/sitemap-0.xml", "/llms.txt"]) {
+		assert.doesNotMatch(await page(file), /modelo/, file);
+	}
+	await assert.rejects(page("/blog/rss.xml"));
 });

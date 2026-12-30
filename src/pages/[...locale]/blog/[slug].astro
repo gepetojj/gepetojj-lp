@@ -10,9 +10,14 @@ import { getHtmlLang, useTranslations } from "../../../i18n";
 import Layout from "../../../layouts/Layout.astro";
 import { localeParam } from "../../../lib/blog/paths";
 import { getPosts, type PostEntry } from "../../../lib/blog/posts";
+import { postGraph } from "../../../lib/blog/schema";
 import {
+	feedPath,
 	formatDate,
+	markdownPath,
+	ogPath,
 	postPath,
+	publishedIn,
 	readingMinutes,
 	versionsOf,
 } from "../../../lib/blog/select";
@@ -53,7 +58,10 @@ const day = (date: Date) => date.toISOString().slice(0, 10);
 	ogType="article"
 	ogImageAlt={data.title}
 	article={{ published: data.publishedAt, modified: data.updatedAt }}
-	graph={{ "@context": "https://schema.org" }}
+	graph={postGraph(post, t)}
+	ogImage={ogPath(post)}
+	markdown={markdownPath(post)}
+	feed={publishedIn(posts, locale).length > 0 ? feedPath(locale) : undefined}
 	noindex={data.draft}
 >
 	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>

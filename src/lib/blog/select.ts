@@ -51,6 +51,31 @@ export function postPath(post: Post): string {
 	return `${blogPath(post.locale)}${post.data.slug}/`;
 }
 
+/** The name of a version in file addresses: "x-pt-br". */
+export function versionId(post: Post): string {
+	return `${post.key}-${post.locale}`;
+}
+
+export function ogPath(post: Post): string {
+	return `/blog/og/${versionId(post)}.png`;
+}
+
+export function markdownPath(post: Post): string {
+	return `${postPath(post).slice(0, -1)}.md`;
+}
+
+export function feedPath(locale: Locale): string {
+	return `${blogPath(locale)}rss.xml`;
+}
+
+/** Published in this very language: what a feed carries. */
+export function publishedIn(posts: Post[], locale: Locale): Post[] {
+	return listFor(
+		posts.filter((post) => post.locale === locale && !post.data.draft),
+		locale,
+	).map((item) => item.post);
+}
+
 export function readingMinutes(body: string): number {
 	const words = proseOf(body)
 		.replace(/<[^>]+>/g, " ")

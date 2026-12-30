@@ -13,7 +13,13 @@ import {
 import Layout from "../../../layouts/Layout.astro";
 import { localePaths } from "../../../lib/blog/paths";
 import { getPosts } from "../../../lib/blog/posts";
-import { blogPath, listFor, postPath } from "../../../lib/blog/select";
+import {
+	blogPath,
+	feedPath,
+	listFor,
+	postPath,
+	publishedIn,
+} from "../../../lib/blog/select";
 import {
 	PERSON_ID,
 	personNode,
@@ -33,6 +39,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const posts = await getPosts();
 const items = listFor(posts, locale);
+const hasFeed = publishedIn(posts, locale).length > 0;
 const canonical = absoluteUrl(blogPath(locale));
 const alternates = LOCALES.map((code) => ({
 	locale: code,
@@ -76,6 +83,7 @@ const graph = {
 	ogType="website"
 	ogImageAlt={t.meta.ogImageAlt}
 	graph={graph}
+	feed={hasFeed ? feedPath(locale) : undefined}
 	noindex={posts.every((post) => post.data.draft)}
 >
 	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>
@@ -92,6 +100,7 @@ const graph = {
 		</header>
 		<div class="blog-column">
 			<PostList items={items} locale={locale} t={t} />
+			{hasFeed && <a href={feedPath(locale)} class="text-link">RSS</a>}
 		</div>
 	</main>
 	<BlogFooter t={t} locale={locale} />
