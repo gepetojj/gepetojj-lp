@@ -113,7 +113,7 @@ faltar; a lista mostra o original e avisa o idioma.
 
    | Campo | |
    |-|-|
-   | `title` | até 90 caracteres |
+   | `title` | até 90 caracteres, sem emoji nem setas: a imagem de compartilhamento não os desenha |
    | `description` | de 50 a 160 caracteres |
    | `slug` | minúsculas, números e hífens |
    | `publishedAt` | `AAAA-MM-DD`; a data de hoje no rascunho, acertada no merge |
@@ -124,7 +124,7 @@ faltar; a lista mostra o original e avisa o idioma.
 
 3. Escreva, crie a peça e veja com `pnpm dev`. `<Piece>` e `<Note label="...">` já estão disponíveis; só a sua
    peça precisa de `import`.
-4. Confira: `pnpm test`, `pnpm check`, `pnpm lint` e `pnpm test:site`. Este último gera o site com o seu
+4. Confira: `pnpm test`, `pnpm check`, `pnpm lint`, `pnpm test:site` e `pnpm test:prod`. O `test:site` gera o site com o seu
    post, mas só examina o modelo: abra a sua página também. Os 7 avisos do `lint` em `portfolio.css` são antigos.
 5. Abra um PR só com o post. No texto, ponha o link da prévia da Vercel, as perguntas em aberto e a lista de
    tudo o que o João precisa conferir: números, datas, opiniões e frases que você reescreveu muito.

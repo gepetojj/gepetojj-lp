@@ -78,3 +78,8 @@ test("reading time ignores imports and code", () => {
 		2,
 	);
 });
+
+test("reading time ignores inline data", () => {
+	const rows = "\t{ tempo: 1, valor: 2 },\n".repeat(400);
+	assert.equal(readingMinutes(`export const data = [\n${rows}];\n\noi`), 1);
+});

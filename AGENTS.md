@@ -20,6 +20,6 @@ Astro 6 estático, na Vercel. Sem framework de interface.
 
 - `pnpm dev`: desenvolvimento, com rascunhos visíveis.
 - `pnpm test`: regras do blog. `pnpm test:site`: o site gerado, com rascunhos.
-- `pnpm test:empty`: o site de produção enquanto não há post publicado.
+- `pnpm test:prod`: o site de produção; confere que nenhum rascunho vaza.
 - `pnpm check` e `pnpm lint`: tipos e estilo (`lint` também corrige).
 - `pnpm build`: falha se um post quebrar uma regra.

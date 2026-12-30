@@ -3,7 +3,7 @@ import {
 	LOCALE_HTML_LANG,
 	type Locale,
 } from "../../i18n/config.ts";
-import { proseOf } from "./body.ts";
+import { parseBody, walk } from "./body.ts";
 import type { Post } from "./types.ts";
 
 const WORDS_PER_MINUTE = 220;
@@ -77,10 +77,12 @@ export function publishedIn(posts: Post[], locale: Locale): Post[] {
 }
 
 export function readingMinutes(body: string): number {
-	const words = proseOf(body)
-		.replace(/<[^>]+>/g, " ")
-		.split(/\s+/)
-		.filter(Boolean).length;
+	let words = 0;
+	for (const node of walk(parseBody(body))) {
+		if (node.type === "text") {
+			words += node.value.split(/\s+/).filter(Boolean).length;
+		}
+	}
 	return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 

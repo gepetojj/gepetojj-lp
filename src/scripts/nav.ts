@@ -1,5 +1,3 @@
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
 /* ---------- nav: solid on scroll, mobile drawer ---------- */
 
 const nav = document.getElementById("nav");
@@ -48,32 +46,12 @@ const onScroll = () => {
 document.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* ---------- in-page anchors ---------- */
+/* ---------- in-page anchors ----------
+   The browser does the jump, so focus and the Back button follow it. The
+   smooth scroll is in portfolio.css, off under reduced motion. */
 
-for (const anchor of document.querySelectorAll<HTMLAnchorElement>(
-	'a[href^="#"]',
-)) {
-	anchor.addEventListener("click", (e) => {
-		const id = anchor.getAttribute("href");
-		if (!id) return;
-
+for (const anchor of document.querySelectorAll('a[href^="#"]')) {
+	anchor.addEventListener("click", () => {
 		if (nav?.classList.contains("menu-open")) setMenu(false);
-
-		const behavior: ScrollBehavior = reduceMotion.matches
-			? "auto"
-			: "smooth";
-
-		if (id === "#top" || id === "#") {
-			e.preventDefault();
-			window.scrollTo({ top: 0, behavior });
-			return;
-		}
-
-		const target = document.querySelector(id);
-		if (!target) return;
-
-		e.preventDefault();
-		target.scrollIntoView({ behavior, block: "start" });
-		history.replaceState(null, "", id);
 	});
 }

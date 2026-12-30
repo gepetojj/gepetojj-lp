@@ -73,12 +73,13 @@ test("drafts stay out of what search engines and AI readers follow", async () =>
 	for (const file of ["/sitemap-blog.xml", "/sitemap-0.xml", "/llms.txt"]) {
 		assert.doesNotMatch(await page(file), /modelo/, file);
 	}
-	await assert.rejects(page("/blog/rss.xml"));
+	// the feed only exists once something is published in that language
+	assert.doesNotMatch(await page("/blog/rss.xml").catch(() => ""), /modelo/);
 });
 
 test("the portfolio leads to the blog", async () => {
 	const html = await page("/index.html");
 	assert.match(html, /id="blog"/);
 	assert.match(html, /href="\/blog\/"/);
-	assert.match(html, /href="\/blog\/modelo\/"/);
+	assert.match(html, /class="post-row"/);
 });

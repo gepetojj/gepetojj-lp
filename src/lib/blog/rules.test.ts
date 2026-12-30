@@ -84,3 +84,62 @@ test("a translation is not published before its original", () => {
 test("the original is in Portuguese or English", () => {
 	one([post({ locale: "es" })], "x/es");
 });
+
+test("any way of writing the mark blocks publishing", () => {
+	for (const mark of [
+		"[confirmar quantos]",
+		"[confirmar : x]",
+		"[ Confirmar: x]",
+		"[confirm: how many?]",
+	]) {
+		one([post({ body: `${mark}${piece}` })], "confirm");
+	}
+	assert.deepEqual(
+		validatePosts([post({ body: `[confirm](https://a.b) it${piece}` })]),
+		[],
+	);
+});
+
+test("a piece says what it shows, in plain text", () => {
+	one([post({ body: '<Piece caption="C"><Demo /></Piece>' })], "alt");
+	one(
+		[post({ body: '<Piece alt="A" caption={"C"}><Demo /></Piece>' })],
+		"caption",
+	);
+	one([post({ body: "{/* <Piece alt='A' caption='C' /> */}" })], "Piece");
+});
+
+test("a stray backtick does not hide the piece", () => {
+	assert.deepEqual(
+		validatePosts([
+			post({ body: `A tecla \\\` some.${piece}\nUse \`a\`.` }),
+		]),
+		[],
+	);
+});
+
+test("every kind of image needs alternative text", () => {
+	one([post({ body: `![][r]\n\n[r]: ./a.png${piece}` })], "imagem");
+	one([post({ body: `<img src="/a.png" />${piece}` })], "imagem");
+	assert.deepEqual(
+		validatePosts([post({ body: `<img src="/a.png" alt={x} />${piece}` })]),
+		[],
+	);
+});
+
+test("file and folder names are checked", () => {
+	one([post({ locale: "pt" as "en" })], "pt.mdx");
+	one([post({ key: "Meu Post" })], "Meu Post");
+});
+
+test("a title only uses characters the share image can draw", () => {
+	one([post({ data: { title: "De A → B" } })], "→");
+	assert.deepEqual(
+		validatePosts([post({ data: { title: "“Ação” — 5 € … não é ñ" } })]),
+		[],
+	);
+});
+
+test("broken MDX is reported, not thrown", () => {
+	one([post({ body: "<Piece" })], "MDX");
+});

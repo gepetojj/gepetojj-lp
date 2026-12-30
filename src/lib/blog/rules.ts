@@ -1,7 +1,15 @@
-import { proseOf } from "./body.ts";
+import type { Root } from "mdast";
+
+import { isLocale } from "../../i18n/config.ts";
+import { attributeOf, isComponent, parseBody, walk } from "./body.ts";
 import type { Post } from "./types.ts";
 
-const PENDING = /\[confirmar:[^\]]*\]?/i;
+// "[confirmar: x]" and its near misses, but not a link called "[confirm](...)"
+const PENDING = /\[\s*confirm(?:ar)?\b[^\]]{0,80}(?!\]\()/i;
+const KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// what the font of the share image has: src/lib/blog/og.ts
+const UNDRAWABLE =
+	/[^\u0020-\u007e\u00a0-\u00ff\u0152\u0153\u2010-\u2027\u2030-\u203a\u20ac\u2122\u2212]/u;
 
 function groupBy(posts: Post[], keyOf: (post: Post) => string) {
 	const groups = new Map<string, Post[]>();
@@ -51,28 +59,80 @@ export function validatePosts(posts: Post[]): string[] {
 
 	for (const post of posts) {
 		const name = `${post.key}/${post.locale}`;
-		const prose = proseOf(post.body);
+		if (!isLocale(post.locale)) {
+			problems.push(
+				`${name}.mdx: o arquivo se chama pt-br.mdx, en.mdx ou es.mdx`,
+			);
+		}
+		if (!KEY.test(post.key)) {
+			problems.push(
+				`${post.key}: a pasta usa só minúsculas, números e hífens`,
+			);
+		}
 
-		for (const [, alt, src] of prose.matchAll(
-			/!\[([^\]]*)\]\(([^)\s]*)[^)]*\)/g,
-		)) {
-			if (!alt.trim()) {
-				problems.push(`${name}: imagem sem texto alternativo (${src})`);
+		const glyph = post.data.title.match(UNDRAWABLE);
+		if (glyph) {
+			problems.push(
+				`${name}: "${glyph[0]}" no título não sai na imagem de compartilhamento`,
+			);
+		}
+
+		if (!post.data.draft) {
+			const pending = [post.data.title, post.data.description, post.body]
+				.join("\n\n")
+				.match(PENDING);
+			if (pending) {
+				problems.push(`${name}: falta confirmar: ${pending[0]}`);
 			}
 		}
 
-		if (post.data.draft) continue;
-
-		const pending = [post.data.title, post.data.description, post.body]
-			.join("\n")
-			.match(PENDING);
-		if (pending) problems.push(`${name}: falta confirmar: ${pending[0]}`);
-		if (!/<Piece\b/.test(prose)) {
-			problems.push(
-				`${name}: post publicado sem peça interativa (<Piece>)`,
-			);
+		let body: Root;
+		try {
+			body = parseBody(post.body);
+		} catch (error) {
+			problems.push(`${name}: MDX inválido: ${error}`);
+			continue;
 		}
+		problems.push(
+			...bodyProblems(body, post.data.draft).map(
+				(problem) => `${name}: ${problem}`,
+			),
+		);
 	}
 
+	return problems;
+}
+
+function bodyProblems(body: Root, draft: boolean): string[] {
+	const problems: string[] = [];
+	let pieces = 0;
+	for (const node of walk(body)) {
+		if (
+			(node.type === "image" || node.type === "imageReference") &&
+			!node.alt?.trim()
+		) {
+			const source = node.type === "image" ? node.url : node.identifier;
+			problems.push(`imagem sem texto alternativo (${source})`);
+		}
+		if (
+			isComponent(node, "img") &&
+			attributeOf(node, "alt") === undefined
+		) {
+			problems.push("imagem <img> sem alt");
+		}
+		if (isComponent(node, "Piece")) {
+			pieces++;
+			for (const attribute of ["alt", "caption"]) {
+				if (!attributeOf(node, attribute)?.trim()) {
+					problems.push(
+						`<Piece> precisa de ${attribute} em texto entre aspas`,
+					);
+				}
+			}
+		}
+	}
+	if (!draft && pieces === 0) {
+		problems.push("post publicado sem peça interativa (<Piece>)");
+	}
 	return problems;
 }

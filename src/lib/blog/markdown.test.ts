@@ -46,3 +46,37 @@ test("code stays as written", () => {
 		toMarkdown(post({ body: `${code}\n\nUse \`<Note>\`.` })).includes(code),
 	);
 });
+
+test("a sentence may start a line with import or export", () => {
+	const text = toMarkdown(
+		post({
+			body: "They tax what they\nimport from abroad and\nexport every year.",
+		}),
+	);
+	assert.match(
+		text,
+		/what they\nimport from abroad and\nexport every year\./,
+	);
+});
+
+test("module code disappears whole, whatever its shape", () => {
+	const text = toMarkdown(
+		post({
+			body: `import {
+	a,
+	b,
+} from "./x.ts";
+
+export const data = [
+	{ t: 1 },
+];
+
+Oi.
+
+<Piece alt="A" caption="C">
+	<Demo data={{ a: { b: 1 } }} />
+</Piece>`,
+		}),
+	);
+	assert.ok(text.endsWith("/x/\n\nOi.\n\n[Peça interativa: A. C]\n"), text);
+});

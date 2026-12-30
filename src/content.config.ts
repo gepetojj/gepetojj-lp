@@ -1,26 +1,16 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
-import { z } from "astro/zod";
+
+import { frontmatter } from "./lib/blog/frontmatter";
 
 const blog = defineCollection({
-	// src/content/blog/<key>/<locale>.mdx
+	// src/content/blog/<key>/<locale>.mdx; other names fail in lib/blog/rules.ts
 	loader: glob({
-		pattern: "*/{pt-br,en,es}.mdx",
+		pattern: "*/*.mdx",
 		base: "./src/content/blog",
 		generateId: ({ entry }) => entry.replace(/\.mdx$/, ""),
 	}),
-	schema: z
-		.object({
-			title: z.string().min(1).max(90),
-			description: z.string().min(50).max(160),
-			slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-			publishedAt: z.coerce.date(),
-			updatedAt: z.coerce.date().optional(),
-			original: z.boolean().default(false),
-			draft: z.boolean().default(true),
-			project: z.string().optional(),
-		})
-		.strict(),
+	schema: frontmatter,
 });
 
 export const collections = { blog };
