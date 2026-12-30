@@ -235,6 +235,14 @@ const es: Translations = {
 		subtitle: "Código que acompaña a los productos.",
 		repos: [
 			{
+				href: "https://github.com/gepetojj/motion-kit",
+				name: "motion-kit",
+				description:
+					"Skill para agentes de código que crea videos de motion graphics en Remotion, del brief al archivo final.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
+			},
+			{
 				href: "https://www.npmjs.com/package/sparkcrm",
 				name: "sparkcrm",
 				description:

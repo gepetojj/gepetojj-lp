@@ -225,6 +225,14 @@ const en: Translations = {
 		subtitle: "Code that ships with the products.",
 		repos: [
 			{
+				href: "https://github.com/gepetojj/motion-kit",
+				name: "motion-kit",
+				description:
+					"Skill for coding agents that makes motion graphics films in Remotion, from the brief to the finished file.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
+			},
+			{
 				href: "https://www.npmjs.com/package/sparkcrm",
 				name: "sparkcrm",
 				description: "Official TypeScript SDK for the Spark CRM API.",

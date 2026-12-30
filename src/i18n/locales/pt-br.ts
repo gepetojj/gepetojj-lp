@@ -228,6 +228,14 @@ const ptBr: Translations = {
 		subtitle: "Código que acompanha os produtos.",
 		repos: [
 			{
+				href: "https://github.com/gepetojj/motion-kit",
+				name: "motion-kit",
+				description:
+					"Skill para agentes de código que cria vídeos de motion graphics em Remotion, do briefing ao arquivo final.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
+			},
+			{
 				href: "https://www.npmjs.com/package/sparkcrm",
 				name: "sparkcrm",
 				description: "SDK oficial em TypeScript da API do Spark CRM.",
