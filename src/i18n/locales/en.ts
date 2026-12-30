@@ -203,6 +203,16 @@ const en: Translations = {
 				accent: "#38bdf8",
 				highlight: "A bot in your meetings",
 			},
+			{
+				// private repository: no public link
+				tag: "Side project",
+				name: "DocMax",
+				description:
+					"A chat with a company's documents. A RAG agent in LangGraph rewrites the question, combines vector search with BM25 and names the sources behind the answer. Each company has its own vector store.",
+				tags: ["RAG", "LangGraph", "Qdrant", "Multi-tenant"],
+				accent: "#f59e0b",
+				highlight: "RAG for companies, in 2024",
+			},
 		],
 		moreTitle: "More shipped at Link",
 		more: [
@@ -256,6 +266,14 @@ const en: Translations = {
 					"Every code update goes live in minutes, with no manual deploys.",
 				lang: "Go",
 				langColor: "#00add8",
+			},
+			{
+				href: "https://github.com/gepetojj/shelf",
+				name: "shelf",
+				description:
+					"Digital library for academic reading, with its own PDF reader, annotations and comments.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
 			},
 			{
 				href: "https://github.com/gepetojj/carrinho-wireless",

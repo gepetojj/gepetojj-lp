@@ -206,6 +206,16 @@ const ptBr: Translations = {
 				accent: "#38bdf8",
 				highlight: "Um bot nas suas reuniões",
 			},
+			{
+				// private repository: no public link
+				tag: "Projeto paralelo",
+				name: "DocMax",
+				description:
+					"Conversa com os documentos da empresa. Um agente RAG em LangGraph reescreve a pergunta, combina busca vetorial e BM25 e indica as fontes da resposta. Cada empresa tem a própria base de vetores.",
+				tags: ["RAG", "LangGraph", "Qdrant", "Multi-tenant"],
+				accent: "#f59e0b",
+				highlight: "RAG para empresas, em 2024",
+			},
 		],
 		moreTitle: "Outros produtos da Link",
 		more: [
@@ -259,6 +269,14 @@ const ptBr: Translations = {
 					"Cada atualização de código vai ao ar em minutos, sem deploy manual.",
 				lang: "Go",
 				langColor: "#00add8",
+			},
+			{
+				href: "https://github.com/gepetojj/shelf",
+				name: "shelf",
+				description:
+					"Biblioteca digital para leitura acadêmica, com leitor de PDF próprio, anotações e comentários.",
+				lang: "TypeScript",
+				langColor: "#3178c6",
 			},
 			{
 				href: "https://github.com/gepetojj/carrinho-wireless",
