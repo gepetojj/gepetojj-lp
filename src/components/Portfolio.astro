@@ -19,6 +19,7 @@ import WorkIndex from "./portfolio/WorkIndex.astro";
 import Pillars from "./portfolio/Pillars.astro";
 import Stack from "./portfolio/Stack.astro";
 import OpenSource from "./portfolio/OpenSource.astro";
+import Writing from "./portfolio/Writing.astro";
 import Contact from "./portfolio/Contact.astro";
 
 interface Props {
@@ -93,8 +94,9 @@ const graph = {
 			<Pillars t={t} />
 			<Stack t={t} />
 			<OpenSource t={t} />
+			<Writing t={t} locale={locale} />
 		</main>
-		<Contact t={t} />
+		<Contact t={t} locale={locale} showBlog={showBlog} />
 	</div>
 
 	<script>

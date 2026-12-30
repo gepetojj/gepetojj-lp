@@ -88,6 +88,19 @@
 	font-size: var(--text-sm);
 }
 
+/* on the portfolio, under Open source */
+.writing {
+	padding-top: 0;
+}
+
+.writing .post-row-title {
+	font-size: var(--text-2xl);
+}
+
+.writing .post-row {
+	padding-block: var(--space-lg);
+}
+
 /* ---------- post ---------- */
 
 .post-head {

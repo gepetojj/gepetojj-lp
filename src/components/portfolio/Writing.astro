@@ -1,0 +1,35 @@
+---
+import type { Locale, Translations } from "../../i18n";
+import { getPosts } from "../../lib/blog/posts";
+import { blogPath, listFor } from "../../lib/blog/select";
+import PostList from "../blog/PostList.astro";
+
+interface Props {
+	t: Translations;
+	locale: Locale;
+}
+
+const { t, locale } = Astro.props;
+const items = listFor(await getPosts(), locale).slice(0, 3);
+---
+
+{
+	items.length > 0 && (
+		<section id="blog" class="section oss writing">
+			<div class="container oss-grid">
+				{/* the line runs down the free column, as in Open source */}
+				<div class="oss-body" data-thread="oss">
+					<div class="head" data-reveal>
+						<h2>{t.blog.latest}</h2>
+					</div>
+					<div data-reveal>
+						<PostList items={items} locale={locale} t={t} titleTag="h3" />
+					</div>
+					<a href={blogPath(locale)} class="text-link oss-more" data-reveal>
+						{t.blog.all}
+					</a>
+				</div>
+			</div>
+		</section>
+	)
+}

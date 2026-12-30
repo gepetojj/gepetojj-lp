@@ -75,3 +75,10 @@ test("drafts stay out of what search engines and AI readers follow", async () =>
 	}
 	await assert.rejects(page("/blog/rss.xml"));
 });
+
+test("the portfolio leads to the blog", async () => {
+	const html = await page("/index.html");
+	assert.match(html, /id="blog"/);
+	assert.match(html, /href="\/blog\/"/);
+	assert.match(html, /href="\/blog\/modelo\/"/);
+});
