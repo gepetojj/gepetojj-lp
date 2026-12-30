@@ -158,7 +158,8 @@ export function startThread(page: HTMLElement, calm: boolean) {
 
 	const build = () => {
 		const width = page.clientWidth;
-		const height = page.scrollHeight;
+		// not scrollHeight: it counts this very svg, so the page could never shrink back
+		const height = page.offsetHeight;
 		const stroke = Math.max(8, Math.min(22, width * 0.0145));
 		for (const svg of [back, front]) {
 			svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
