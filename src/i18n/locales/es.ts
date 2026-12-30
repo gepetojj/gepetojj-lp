@@ -235,6 +235,13 @@ const es: Translations = {
 				href: "https://rifasimples.com.br/?utm_source=gepetojj.com&utm_medium=referral",
 			},
 		],
+		othersTitle: "Otros proyectos",
+		others: [
+			{
+				name: "Capi Legal",
+				href: "https://capi.legal/?utm_source=gepetojj.com&utm_medium=referral",
+			},
+		],
 	},
 	openSource: {
 		title: "Open source",

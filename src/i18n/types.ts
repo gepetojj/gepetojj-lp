@@ -84,6 +84,8 @@ export interface Translations {
 		projects: readonly WorkProject[];
 		moreTitle: string;
 		more: readonly { name: string; href: string }[];
+		othersTitle: string;
+		others: readonly { name: string; href: string }[];
 	};
 	openSource: {
 		title: string;

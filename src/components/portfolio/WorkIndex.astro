@@ -62,18 +62,23 @@ const { t } = Astro.props;
 				}
 			</ul>
 
-			<p class="index-more" data-reveal>
-				<span class="index-more-title">{t.work.moreTitle}</span>
-				<span class="index-more-links">
-					{
-						t.work.more.map((item) => (
-							<a href={item.href} target="_blank" rel="noopener noreferrer" class="text-link">
-								{item.name}
-							</a>
-						))
-					}
-				</span>
-			</p>
+			{
+				[
+					{ title: t.work.moreTitle, items: t.work.more },
+					{ title: t.work.othersTitle, items: t.work.others },
+				].map((group) => (
+					<p class="index-more" data-reveal>
+						<span class="index-more-title">{group.title}</span>
+						<span class="index-more-links">
+							{group.items.map((item) => (
+								<a href={item.href} target="_blank" rel="noopener noreferrer" class="text-link">
+									{item.name}
+								</a>
+							))}
+						</span>
+					</p>
+				))
+			}
 		</div>
 	</div>
 </section>
