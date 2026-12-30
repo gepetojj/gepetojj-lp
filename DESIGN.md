@@ -25,6 +25,9 @@ radius: "card 12px, controls 10px, tags pill"
 
 # Design System: gepetojj.com
 
+Project pages on subdomains (`project.gepetojj.com`) follow [docs/ecossistema.md](docs/ecossistema.md),
+which says what to carry over from here and what stays.
+
 ## North star: "O laço"
 
 One line ties the person, the work and the mark. It is the stroke of the logo: it lassoes the
