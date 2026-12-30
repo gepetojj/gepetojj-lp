@@ -1,6 +1,15 @@
 ---
 import type { Locale } from "../i18n";
-import { getLocaleUrl, useTranslations } from "../i18n";
+import {
+	getDefaultLocaleUrl,
+	getHtmlLang,
+	getLocaleAlternates,
+	getLocaleUrl,
+	useTranslations,
+} from "../i18n";
+import { SITE, absoluteUrl } from "../config/site";
+import { getPosts } from "../lib/blog/posts";
+import { PERSON_ID, WEBSITE_ID, personNode, websiteNode } from "../lib/seo";
 import Layout from "../layouts/Layout.astro";
 import Nav from "./portfolio/Nav.astro";
 import Hero from "./portfolio/Hero.astro";
@@ -19,11 +28,55 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const canonical = getLocaleUrl(locale);
+const showBlog = (await getPosts()).length > 0;
+
+const page = {
+	url: canonical,
+	name: t.meta.title,
+	description: t.meta.description,
+	inLanguage: getHtmlLang(locale),
+	isPartOf: { "@id": WEBSITE_ID },
+	about: { "@id": PERSON_ID },
+};
+const graph = {
+	"@context": "https://schema.org",
+	"@graph": [
+		websiteNode(),
+		{
+			"@type": "ProfilePage",
+			"@id": `${canonical}#profilepage`,
+			...page,
+			mainEntity: { "@id": PERSON_ID },
+		},
+		{
+			"@type": "WebPage",
+			"@id": `${canonical}#webpage`,
+			...page,
+			primaryImageOfPage: {
+				"@type": "ImageObject",
+				url: absoluteUrl(SITE.ogImage),
+				width: 1200,
+				height: 630,
+			},
+		},
+		personNode(t),
+	],
+};
 ---
 
-<Layout locale={locale} t={t} canonical={canonical}>
+<Layout
+	locale={locale}
+	title={t.meta.title}
+	description={t.meta.description}
+	keywords={t.meta.keywords}
+	ogImageAlt={t.meta.ogImageAlt}
+	canonical={canonical}
+	alternates={getLocaleAlternates()}
+	defaultHref={getDefaultLocaleUrl()}
+	graph={graph}
+>
 	<a href="#conteudo" class="skip-link">{t.ui.skip}</a>
-	<Nav t={t} locale={locale} />
+	<Nav t={t} locale={locale} showBlog={showBlog} home />
 	<div class="page">
 		<svg class="thread thread--back" fill="none" aria-hidden="true">
 			<path></path>

@@ -1,22 +1,21 @@
 ---
 import "../styles/global.css";
-import type { Locale, Translations } from "../i18n";
 import { getHtmlLang } from "../i18n";
-import SeoHead from "../components/seo/SeoHead.astro";
+import SeoHead, {
+	type Props as SeoProps,
+} from "../components/seo/SeoHead.astro";
 import JsonLd from "../components/seo/JsonLd.astro";
 
-interface Props {
-	locale: Locale;
-	t: Translations;
-	canonical: string;
-	noindex?: boolean;
-}
+type Props = SeoProps & {
+	/** schema.org graph of the page. */
+	graph: object;
+};
 
-const { locale, t, canonical, noindex } = Astro.props;
+const { graph, ...seo } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={getHtmlLang(locale)} id="top">
+<html lang={getHtmlLang(seo.locale)} id="top">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,16 +30,8 @@ const { locale, t, canonical, noindex } = Astro.props;
 		<link rel="icon" href="/favicon.ico" sizes="48x48" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<SeoHead
-			locale={locale}
-			title={t.meta.title}
-			description={t.meta.description}
-			keywords={t.meta.keywords}
-			ogImageAlt={t.meta.ogImageAlt}
-			canonical={canonical}
-			noindex={noindex}
-		/>
-		<JsonLd locale={locale} t={t} canonical={canonical} />
+		<SeoHead {...seo} />
+		<JsonLd graph={graph} />
 	</head>
 	<body>
 		<slot />
