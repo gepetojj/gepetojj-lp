@@ -1,5 +1,6 @@
 // @ts-check
 
+import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 import tailwindcss from "@tailwindcss/vite";
@@ -22,6 +23,7 @@ export default defineConfig({
 	},
 
 	integrations: [
+		mdx(),
 		sitemap({
 			i18n: {
 				defaultLocale: "pt-br",
