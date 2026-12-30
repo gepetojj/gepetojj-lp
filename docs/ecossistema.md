@@ -114,6 +114,7 @@ depoimento sem nome.
 |-|-|-|-|
 | [gepetojj.com](https://gepetojj.com) | O laço: o traço da marca | Laçando o retrato | Desenhando o J e o P |
 | [LS Labs](https://lslabs.gepetojj.com) | O aperto: um sinal de rádio | No botão que o visitante aperta | Acendendo o LED, que vira a última seção |
+| [Motion Kit](https://motionkit.gepetojj.com) | A passagem: um traço que atravessa os cortes | Sublinhando a frase da capa | Sob a frase que o visitante escreve |
 
 O que aprender com o LS Labs, sem copiar o desenho:
 
@@ -121,7 +122,13 @@ O que aprender com o LS Labs, sem copiar o desenho:
 - **A linha muda com o assunto.** Ela é fio, vira pulso, acaba na antena e volta do ruído no receptor.
 - **O visitante participa.** O botão dispara o sinal e o traço pode ser medido. Quem só rola também vê tudo.
 
-Falta testar o LS Labs em celular físico e no Safari.
+O que aprender com o Motion Kit, sem copiar o desenho:
+
+- **A linha entra no produto.** Em cada filme ela assume uma forma que já está no quadro, e o vídeo começa dali.
+- **A página segue a regra do produto.** A skill manda algo atravessar todo corte, e a linha faz isso entre as seções.
+- **O fim devolve a vez.** A linha termina num campo em branco, e o visitante sai com o próprio pedido copiado.
+
+Falta testar os dois em celular físico e no Safari.
 
 Páginas de projeto anteriores a este guia não servem de modelo. Quando uma nova passar na barra de
 qualidade, acrescente uma linha à tabela.
