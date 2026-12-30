@@ -1,0 +1,117 @@
+---
+title: Fiz um simulador de circuitos por causa de um botão de chamar garçom
+description: O circuito, o código e o rádio precisavam funcionar juntos, e eu não conhecia um programa que testasse os três ao mesmo tempo.
+slug: simulador-circuito-codigo-radio
+publishedAt: 2026-12-30
+original: true
+draft: false
+project: LS Labs
+---
+
+import Link from "./Link.astro";
+
+Eu estava desenvolvendo um chamador de mesas para restaurantes. Cada mesa tem um botão, e no balcão fica um
+receptor que mostra qual mesa chamou. O garçom vai até lá sem o cliente ter que balançar a mão, chamar em voz
+alta ou sair atrás de alguém.
+
+Parece simples, mas um aparelho desses tem três partes que podem dar errado: a elétrica, que é a conexão dos
+componentes; o código que roda no chip; e a comunicação sem fio, um rádio de 433 MHz do qual o sistema depende
+totalmente. Eu tinha simuladores para a parte elétrica e simuladores para o código. O que eu queria era ver tudo
+funcionando ao mesmo tempo, e não conhecia nada que fizesse isso.
+
+Pesquisei brevemente e não achei. Então fiz o meu, o
+[LS Labs](https://lslabs.gepetojj.com/?utm_source=gepetojj.com&utm_medium=blog).
+
+## As perguntas do restaurante
+
+As minhas dúvidas não eram só sobre a placa. Eram sobre o lugar onde ela ia ficar:
+
+- Dá para atender um restaurante com área interna e externa, com a parte de fora mais longe e paredes e vidros
+  no meio?
+- O que acontece com o sinal quando a distância aumenta?
+- Vários botões no mesmo salão atrapalham uns aos outros?
+
+Dava para descobrir montando tudo. Só que isso custa dinheiro e tempo, e sempre existe a chance de soldar alguma
+coisa errada e perder um componente.
+
+## Por que um aplicativo de Mac
+
+Eu já tinha feito aplicativos multiplataforma com Electron, mas nunca um nativo, muito menos para macOS. Já
+queria aprender, e essa foi a oportunidade.
+
+A interface é em SwiftUI. O motor é em Rust, para ser rápido, e simula três coisas na mesma linha do tempo:
+
+- **O circuito.** Aqui o caminho já estava bem estabelecido: o motor usa os métodos clássicos dos simuladores da
+  família SPICE, e os testes comparam os resultados com os do [ngspice](https://ngspice.sourceforge.io/).
+- **O código.** Um projeto do [PlatformIO](https://platformio.org/) é compilado e o programa roda num
+  microcontrolador emulado, dentro do circuito. É o mesmo código que vai para a placa.
+- **O rádio.** O sinal sai de uma antena, perde força com a distância e com as paredes, disputa com o ruído e
+  chega na outra.
+
+Era para ser uma mistura de AutoCAD com Tinkercad e com simuladores em geral, tudo num programa só.
+
+## O que a bancada ensinou
+
+Circuito e código tinham com o que ser comparados. Para o rádio, o jeito foi testar no mundo real.
+
+Na bancada, o receptor só funcionava bem quando estava ligado no USB do Mac. O motivo
+provável é que uma antena dessas precisa de um segundo condutor, ligado ao terra do circuito, para trabalhar
+contra ele. Sem querer, o cabo USB fazia esse papel. Com um fio de 17 cm no terra, um quarto do comprimento de
+onda em 433 MHz, o receptor passou a funcionar também num carregador de celular.
+
+O simulador não via nada disso, porque supunha uma antena com um terra ideal. Hoje ele calcula essa perda. Dá para
+comparar com as paredes que tanto me preocupavam:
+
+<Piece
+	alt="Um botão na mesa e um receptor no balcão, com controles de distância, parede, vidro e fio de terra que mudam a folga do sinal"
+	caption="Desligue a parede e depois devolva o fio. Os valores foram calculados pelo LS Labs, não medidos: servem para comparar as opções, não para prometer alcance."
+>
+	<Link
+		lang="pt-BR"
+		labels={{
+			table: "mesa",
+			counter: "balcão",
+			distance: "Distância",
+			legend: "O que tira força do sinal",
+			brick: "Parede de tijolo de 15 cm",
+			glass: "Vidro de 6 mm",
+			bare: "Receptor sem o fio de 17 cm",
+			margin: "Sobram {n} dB de folga",
+		}}
+	/>
+</Piece>
+
+A cada 3 dB perdidos, a potência que chega cai mais ou menos pela metade. A parede custa isso. O fio que falta
+custa 15 dB, o que deixa cerca de um trinta avos da potência. Pela conta do simulador, esquecer um pedaço de fio
+sai mais caro que quatro paredes.[^1]
+
+[^1]: O cálculo usa os módulos STX882 e SRX882S, a 5 V, com as antenas a 0,8 m e 1,1 m do chão. As paredes seguem
+    a recomendação [ITU-R P.2040](https://www.itu.int/rec/R-REC-P.2040/), que para tijolo só vale a partir de
+    1 GHz; em 433 MHz é uma extrapolação. A perda sem o fio é uma estimativa e deve ser vista como o pior caso.
+
+Os botões também atrapalham uns aos outros. Em simulações com um aperto por mesa, todos em instantes aleatórios
+dentro de um segundo e meio, um botão sozinho sempre foi ouvido. Com dois, chegaram 85% das chamadas. Com cinco,
+só 26%.[^2]
+
+[^2]: Média de 10 simulações em campo aberto, com os botões de 3 a 9 metros do receptor. É um caso ruim de propósito: num
+    restaurante, cinco mesas raramente chamam no mesmo segundo e meio.
+
+## O que ele ainda não sabe
+
+Mexa na distância e a peça vai dizer que sobra sinal a 60 metros. Na bancada, o alcance era de uns 10 metros,
+instável, e mudava com o ângulo da antena. O modelo ainda é otimista, e falta medir melhor para corrigir isso. É
+por esse motivo que o LS Labs mostra, ao lado de cada número, se ele veio do manual do componente, da teoria ou de
+uma estimativa.
+
+Também não existe visualização da placa nem dos componentes em 3D. É tudo no esquemático, em 2D, porque para o meu
+caso o 3D não era tão relevante e tomaria bastante tempo de desenvolvimento.
+
+## Para onde isso vai
+
+O LS Labs nasceu como ferramenta interna, para crescer conforme os meus projetos pedirem. Wi-Fi e Bluetooth são
+candidatos. Ele também conversa com agentes de IA: em vez de só ler o meu código, o agente pode rodar a simulação,
+ver onde deu errado e sugerir outro componente.
+
+No caminho, vi que ele poderia servir para outras pessoas. Já pensei em levar para os laboratórios do IFAL, onde
+fiz o curso técnico em eletroeletrônica, para alunos e professores simularem nas aulas. Essa ideia ainda está na
+gaveta, e pode ser que fique lá.
