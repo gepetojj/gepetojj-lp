@@ -20,15 +20,20 @@ const { t } = Astro.props;
 		<ul class="repo-list" data-reveal>
 			{
 				t.openSource.repos.map((repo) => (
-					<li>
-						<a href={repo.href} target="_blank" rel="noopener" class="repo">
-							<span class="repo-name">
-								{repo.npm && <NpmIcon size={16} className="repo-npm" />}
-								<code>{repo.name}</code>
-							</span>
-							<span class="repo-desc">{repo.description}</span>
-							<span class="repo-lang">{repo.lang}</span>
+					<li class="repo">
+						<a href={repo.href} target="_blank" rel="noopener" class="repo-name">
+							{repo.npm && <NpmIcon size={16} className="repo-npm" />}
+							<code>{repo.name}</code>
 						</a>
+						<div class="repo-desc">
+							<p>{repo.description}</p>
+							{repo.site && (
+								<a href={repo.site.href} target="_blank" rel="noopener" class="text-link repo-site">
+									{repo.site.label}
+								</a>
+							)}
+						</div>
+						<span class="repo-lang">{repo.lang}</span>
 					</li>
 				))
 			}

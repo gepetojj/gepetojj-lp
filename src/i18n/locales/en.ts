@@ -240,6 +240,10 @@ const en: Translations = {
 			{
 				href: "https://github.com/gepetojj/motion-kit",
 				name: "motion-kit",
+				site: {
+					href: "https://motionkit.gepetojj.com/en/?utm_source=gepetojj.com&utm_medium=referral",
+					label: "motionkit.gepetojj.com",
+				},
 				description:
 					"Skill for coding agents that makes motion graphics films in Remotion, from the brief to the finished file.",
 				lang: "TypeScript",

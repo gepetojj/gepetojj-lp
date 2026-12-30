@@ -243,6 +243,10 @@ const ptBr: Translations = {
 			{
 				href: "https://github.com/gepetojj/motion-kit",
 				name: "motion-kit",
+				site: {
+					href: "https://motionkit.gepetojj.com/?utm_source=gepetojj.com&utm_medium=referral",
+					label: "motionkit.gepetojj.com",
+				},
 				description:
 					"Skill para agentes de código que cria vídeos de motion graphics em Remotion, do briefing ao arquivo final.",
 				lang: "TypeScript",

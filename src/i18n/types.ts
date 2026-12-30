@@ -28,6 +28,8 @@ export interface OpenSourceRepo {
 	lang: string;
 	langColor: string;
 	npm?: boolean;
+	/** Project page, shown next to the repository link. */
+	site?: { href: string; label: string };
 }
 
 export interface Pillar {

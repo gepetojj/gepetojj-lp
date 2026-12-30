@@ -1202,6 +1202,7 @@ figure {
 }
 
 .repo {
+	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 1.4fr);
 	align-items: baseline;
@@ -1209,7 +1210,19 @@ figure {
 	padding-block: var(--space-lg);
 	border-bottom: 1px solid var(--color-rule);
 	color: var(--color-ink-2);
-	text-decoration: none;
+}
+
+/* the repository link covers the whole row; the project page sits above it */
+.repo-name::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.repo-site {
+	position: relative;
+	z-index: 1;
+	margin-top: var(--space-xs);
 }
 
 .repo-name {
@@ -1223,11 +1236,11 @@ figure {
 	transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
-.repo:hover .repo-name {
+.repo-name:hover {
 	text-decoration-color: var(--color-accent);
 }
 
-.repo:active .repo-name {
+.repo-name:active {
 	color: var(--color-ink-2);
 }
 
